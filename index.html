@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc học tập · Lê Thị Thanh Mai</title>
+<style>
+:root{
+  --bg:#F5F6FA; --surface:#FFFFFF; --surface2:#F1F3F8; --ink:#1B2230; --muted:#5B6472; --line:#E3E6EE;
+  --navy:#0F1A2B; --clay:#C15F3C; --clay-t:#FDF1EC; --teal:#0F766E; --teal-t:#E8F7F4;
+  --violet:#6D28D9; --violet-t:#F3EFFF; --blue:#1D4ED8; --blue-t:#EDF3FF; --green:#15803D; --green-t:#ECFAF1;
+  --amber:#B45309; --amber-t:#FFF7E6; --rose:#BE185D; --rose-t:#FDF0F6; --red:#DC2626;
+  --shadow:0 1px 2px rgba(15,26,43,.06),0 8px 24px rgba(15,26,43,.07);
+  --radius:16px; --serif:Cambria,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0E1320; --surface:#161C2B; --surface2:#1D2537; --ink:#E8ECF4; --muted:#A3AEC2; --line:#2A3348;
+  --clay-t:#2A1C18; --teal-t:#10292A; --violet-t:#211A36; --blue-t:#152037; --green-t:#13281C; --amber-t:#2A2113; --rose-t:#2A1622;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.app{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+/* ---------- sidebar ---------- */
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 18px;color:#E6EAF2;
+  background:radial-gradient(120% 60% at 100% 0%,rgba(193,95,60,.35),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(15,118,110,.45),transparent 60%),#0F1A2B}
+.brand{display:flex;gap:10px;align-items:center;font-family:var(--serif);font-size:20px;font-weight:700;margin:2px 6px 18px}
+.brand svg{flex:none}
+.profile{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-bottom:18px}
+.profile .name{font-weight:700;font-size:16px}
+.profile .meta{font-size:13px;color:#B9C2D3}
+.profile .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
+.profile .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5EEAD4,#F0A58A);border-radius:99px;transition:width .5s}
+.profile .pct{font-size:12px;color:#B9C2D3;margin-top:6px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;color:#D5DBE7;padding:10px 12px;border-radius:10px;font-size:15px}
+.nav button:hover{background:rgba(255,255,255,.07)}
+.nav button[aria-current="page"]{background:#fff;color:#0F1A2B;font-weight:600}
+.nav .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:15px}
+.nav .group{font-size:11px;letter-spacing:.14em;color:#8C97AD;margin:14px 12px 4px;text-transform:uppercase}
+.side-foot{margin-top:18px;display:flex;gap:8px}
+.side-foot button{flex:1;border:1px solid rgba(255,255,255,.16);background:transparent;color:#D5DBE7;border-radius:10px;padding:8px;font-size:13px}
+.side-foot button:hover{background:rgba(255,255,255,.08)}
+/* ---------- main ---------- */
+main{padding:28px 36px 80px;max-width:1180px;width:100%;min-width:0}
+.hero>*,.course>*{min-width:0}
+img{max-width:100%}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;color:var(--muted);font-size:14px}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0}
+h1{font-size:34px}
+h2{font-size:24px}
+h3{font-size:18px;font-family:var(--sans);font-weight:700}
+.sub{color:var(--muted);margin:6px 0 0}
+.hero{position:relative;border-radius:22px;padding:30px 32px;color:#fff;overflow:hidden;display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:center;box-shadow:var(--shadow);
+  background:radial-gradient(80% 90% at 100% 0%,rgba(20,184,166,.45),transparent 60%),radial-gradient(70% 90% at 0% 100%,rgba(79,70,229,.45),transparent 60%),#0E2230}
+.hero.b1{background:radial-gradient(80% 90% at 100% 0%,rgba(193,95,60,.6),transparent 60%),radial-gradient(70% 90% at 0% 100%,rgba(109,40,217,.45),transparent 60%),#16121F}
+.hero h1{font-size:36px}
+.hero p{color:#D3DAE6;margin:10px 0 0;max-width:620px}
+.hero img{width:100%;height:auto}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);margin-bottom:12px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:600;font-size:15px;background:var(--ink);color:var(--surface);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.light{background:#fff;color:#0F1A2B}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.clay{background:var(--clay);color:#fff}.btn.teal{background:var(--teal);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.mt{margin-top:24px}.mt-s{margin-top:12px}
+.stat .n{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.1}
+.stat .l{color:var(--muted);font-size:14px}
+.course{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;cursor:pointer;transition:transform .15s}
+.course:hover{transform:translateY(-2px)}
+.course img{width:150px;height:auto}
+.course .tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;color:#fff}
+.chip{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);font-size:14px;margin:4px 6px 0 0}
+/* ---------- lesson sections ---------- */
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:16px;overflow:hidden}
+.sec>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer}
+.sec>summary::-webkit-details-marker{display:none}
+.sec .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.sec .ttl{flex:1}
+.sec .ttl small{display:block;color:var(--muted);font-size:13px;font-weight:400;font-family:var(--sans)}
+.sec .done-badge{font-size:12px;font-weight:700;color:var(--green);background:var(--green-t);padding:4px 10px;border-radius:99px;display:none}
+.sec.is-done .done-badge{display:inline-block}
+.sec .chev{transition:transform .2s;color:var(--muted)}
+.sec[open] .chev{transform:rotate(180deg)}
+.sec .body{padding:0 20px 20px}
+.sec .body p{margin:0 0 12px}
+.mark{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.mark label{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}
+.mark input{width:20px;height:20px;accent-color:var(--green)}
+.tile{background:var(--surface2);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.tile b{display:block;margin-bottom:4px}
+.tile .muted,.muted{color:var(--muted);font-size:14px}
+.big{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1}
+.callout{border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.callout .i{font-size:20px;line-height:1}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:10px;padding:7px 0;align-items:flex-start}
+.list li .d{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+.quote{font-family:var(--serif);font-style:italic;font-size:17px;background:var(--navy);color:#E2E8F0;border-radius:14px;padding:18px 20px;position:relative}
+.quote .copy{position:absolute;top:10px;right:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#E2E8F0;border-radius:8px;padding:4px 10px;font-size:12px;font-family:var(--sans);font-style:normal}
+.quote .copy:hover{background:rgba(255,255,255,.1)}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--surface2);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.step .k{flex:none;width:34px;height:34px;border-radius:10px;color:#fff;display:grid;place-items:center;font-weight:700}
+table.t{width:100%;border-collapse:collapse;font-size:15px;border-radius:12px;overflow:hidden}
+.t th{text-align:left;color:#fff;padding:10px 12px}
+.t td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.t tr:nth-child(even) td{background:var(--surface2)}
+.myth{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-bottom:10px}
+.myth>div{border-radius:12px;padding:12px 14px}
+.myth .arrow{display:grid;place-items:center;color:var(--muted)}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+/* ---------- flashcards ---------- */
+.tabs{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:9px;color:var(--muted);font-weight:600;font-size:14px}
+.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.fc-wrap{perspective:1400px;max-width:720px;margin:22px auto 0}
+.fc{position:relative;height:330px;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:34px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+.fc .front{background:var(--surface)}
+.fc .back{transform:rotateY(180deg);color:#fff;background:radial-gradient(80% 90% at 100% 0%,rgba(20,184,166,.5),transparent 60%),#0E2230}
+.fc .front .q{font-family:var(--serif);font-size:28px;font-weight:700}
+.fc .back .a{font-size:20px;line-height:1.5}
+.fc .hint{position:absolute;bottom:16px;font-size:13px;color:var(--muted)}
+.fc .back .hint{color:#A9C2CC}
+.fc .src{position:absolute;top:16px;left:18px}
+.fc-ctrl{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.fc-count{text-align:center;color:var(--muted);margin-top:12px;font-size:14px}
+/* ---------- quiz ---------- */
+.qbox{max-width:780px;margin:20px auto 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;margin-bottom:10px}
+.qprog{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-bottom:18px}
+.qprog i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.qtext{font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:16px}
+.opt{display:flex;width:100%;text-align:left;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt .L{flex:none;width:30px;height:30px;border-radius:8px;background:var(--surface2);display:grid;place-items:center;font-weight:700}
+.opt.ok{border-color:var(--green);background:var(--green-t)}.opt.ok .L{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:#FEECEC}.opt.bad .L{background:var(--red);color:#fff}
+[data-theme="dark"] .opt.bad{background:#3A1A1A}
+.opt:disabled{cursor:default}
+.explain{border-radius:12px;padding:14px 16px;background:var(--blue-t);margin-top:6px;display:none}
+.explain.show{display:block}
+.tf-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf-btns button{padding:18px;border-radius:14px;border:0;font-size:18px;font-weight:700;color:#fff}
+.result{text-align:center;padding:30px}
+.ring{width:150px;height:150px;margin:0 auto}
+/* ---------- prompt lab ---------- */
+.lab{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}
+.field{margin-bottom:14px}
+.field label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:6px}
+.field label .pill{font-size:10px;padding:3px 8px}
+textarea,select,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+textarea:focus,select:focus,input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.checks label{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer;font-weight:400;margin:0}
+.checks input{width:18px;height:18px;accent-color:var(--teal)}
+.output{background:#0E1622;color:#E2E8F0;border-radius:16px;padding:20px;min-height:220px;font-family:var(--serif);font-size:16px;line-height:1.6;white-space:pre-wrap}
+.output .r{color:#F0A58A}.output .c{color:#C4B5FD}.output .t{color:#93C5FD}.output .f{color:#86EFAC}.output .s{color:#FCD34D}
+.meter{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.meter i{display:block;height:100%;transition:width .4s,background .4s}
+.tips li{margin-bottom:6px}
+/* ---------- notes ---------- */
+#notes-area{min-height:380px;font-size:16px;line-height:1.6}
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);opacity:0;background:#0F1A2B;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);transition:all .3s;z-index:50;pointer-events:none;font-weight:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.mobile-top{display:none}
+@media (max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;top:0;bottom:0;width:280px;z-index:40;transform:translateX(-100%);transition:transform .25s}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+  .mobile-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#0F1A2B;color:#fff;position:sticky;top:0;z-index:30}
+  .mobile-top button{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:6px 12px}
+  main{padding:20px 16px 80px}
+  .hero{grid-template-columns:1fr;padding:24px}.hero img{max-width:220px}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .lab{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  h1,.hero h1{font-size:28px}
+  .course{grid-template-columns:90px 1fr}.course img{width:90px}
+  .myth{grid-template-columns:1fr}.myth .arrow{display:none}
+  .fc{height:380px}.fc .front .q{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mobile-top"><span style="font-family:var(--serif);font-weight:700">Góc học tập · Thanh Mai</span><button id="menu-btn" aria-label="Mở menu">☰ Menu</button></div>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z" fill="#F0A58A"/></svg>
+      Góc học tập
+    </div>
+    <div class="profile">
+      <div class="name">Lê Thị Thanh Mai</div>
+      <div class="meta">MSV 1927200483 · Lớp 19-07</div>
+      <div class="meta">Đại học Đại Nam · Ngành Dược</div>
+      <div class="bar"><i id="side-bar"></i></div>
+      <div class="pct" id="side-pct">Tiến độ: 0%</div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Điều hướng">
+      <button data-view="home"><span class="ico" style="background:#334155">🏠</span>Trang chủ</button>
+      <div class="group">Bài học</div>
+      <button data-view="b1"><span class="ico" style="background:var(--clay)">✦</span>Bài 1 · Claude AI</button>
+      <button data-view="b2"><span class="ico" style="background:var(--teal)">💊</span>Bài 2 · Kháng sinh</button>
+      <div class="group">Luyện tập</div>
+      <button data-view="flash"><span class="ico" style="background:var(--violet)">🃏</span>Flashcard</button>
+      <button data-view="quiz"><span class="ico" style="background:var(--blue)">✅</span>Trắc nghiệm</button>
+      <button data-view="tf"><span class="ico" style="background:var(--rose)">⚡</span>Đúng hay Sai?</button>
+      <button data-view="lab"><span class="ico" style="background:var(--green)">🧪</span>Prompt Lab</button>
+      <div class="group">Cá nhân</div>
+      <button data-view="notes"><span class="ico" style="background:var(--amber)">📝</span>Sổ ghi chú</button>
+    </nav>
+    <div class="side-foot">
+      <button id="theme-btn">🌙 Giao diện tối</button>
+      <button id="reset-btn">↺ Đặt lại</button>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ======================= ILLUSTRATIONS ======================= */
+// Hand-built flat vector illustrations (320x240) for the antibiotic deck.
+const W = 320, H = 240;
+const svg = (body, defs = "", w = W, h = H) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${defs}</defs>${body}</svg>`;
+const lg = (id, c1, c2, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="#${c1}"/><stop offset="1" stop-color="#${c2}"/></linearGradient>`;
+const rg = (id, c1, c2) => `<radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#${c1}"/><stop offset="1" stop-color="#${c2}"/></radialGradient>`;
+const blob = (c, cx = 160, cy = 120, r = 108, op = 1) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#${c}" opacity="${op}"/>`;
+const shadow = (cx, cy, rx, ry = 7, op = 0.12) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#0F2A38" opacity="${op}"/>`;
+const SPK = "M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z";
+const sparkle = (cx, cy, s, c, op = 1) => `<path d="${SPK}" fill="#${c}" opacity="${op}" transform="translate(${cx - s / 2} ${cy - s / 2}) scale(${s / 100})"/>`;
+
+function capsule(cx, cy, L, Wd, ang, c1, c2 = "FFFFFF") {
+  const r = Wd / 2;
+  return `<g transform="translate(${cx} ${cy}) rotate(${ang})">
+  <rect x="${-L / 2}" y="${-r}" width="${L}" height="${Wd}" rx="${r}" fill="#${c2}" stroke="#0F2A38" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M0 ${-r} H${-L / 2 + r} A${r} ${r} 0 0 0 ${-L / 2 + r} ${r} H0 Z" fill="#${c1}"/>
+  <line x1="0" y1="${-r}" x2="0" y2="${r}" stroke="#0F2A38" stroke-opacity="0.15" stroke-width="2"/>
+  <rect x="${-L / 2 + r * 0.6}" y="${-r * 0.55}" width="${L * 0.6}" height="${Wd * 0.16}" rx="${Wd * 0.08}" fill="#FFFFFF" opacity="0.6"/></g>`;
+}
+function bacillus(cx, cy, L, Wd, ang, c, cd, gid) {
+  const r = Wd / 2;
+  const fl = (x, dir) => `<path d="M${x} 0 q ${dir * 9} -9 ${dir * 18} 0 t ${dir * 18} 0" stroke="#${cd}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  return `<g transform="translate(${cx} ${cy}) rotate(${ang})">
+  ${fl(L / 2 - 2, 1)}${fl(-L / 2 + 2, -1)}
+  <path d="M${L * 0.1} ${-r + 2} q 6 -16 14 -22" stroke="#${cd}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M${-L * 0.15} ${r - 2} q -6 16 -14 22" stroke="#${cd}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="${-L / 2}" y="${-r}" width="${L}" height="${Wd}" rx="${r}" fill="url(#${gid})" stroke="#${cd}" stroke-width="2.5"/>
+  <circle cx="${-L * 0.22}" cy="${-r * 0.2}" r="${r * 0.22}" fill="#${cd}" opacity="0.45"/>
+  <circle cx="${L * 0.05}" cy="${r * 0.25}" r="${r * 0.17}" fill="#${cd}" opacity="0.45"/>
+  <circle cx="${L * 0.26}" cy="${-r * 0.15}" r="${r * 0.2}" fill="#${cd}" opacity="0.45"/>
+  <rect x="${-L / 2 + r * 0.7}" y="${-r * 0.7}" width="${L * 0.45}" height="${Wd * 0.13}" rx="${Wd * 0.065}" fill="#FFFFFF" opacity="0.5"/></g>`;
+}
+function coccus(cx, cy, r, gid, cd) {
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${gid})" stroke="#${cd}" stroke-width="2"/><circle cx="${cx - r * 0.35}" cy="${cy - r * 0.35}" r="${r * 0.25}" fill="#FFFFFF" opacity="0.5"/>`;
+}
+function virus(cx, cy, r, gid, cd, n = 12) {
+  let sp = "";
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, x1 = cx + Math.cos(a) * r, y1 = cy + Math.sin(a) * r, x2 = cx + Math.cos(a) * r * 1.38, y2 = cy + Math.sin(a) * r * 1.38;
+    sp += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#${cd}" stroke-width="${r * 0.12}" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="${r * 0.14}" fill="#${cd}"/>`;
+  }
+  return `${sp}<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${gid})" stroke="#${cd}" stroke-width="2.5"/>
+  <circle cx="${cx - r * 0.3}" cy="${cy + r * 0.2}" r="${r * 0.16}" fill="#${cd}" opacity="0.4"/><circle cx="${cx + r * 0.3}" cy="${cy - r * 0.1}" r="${r * 0.2}" fill="#${cd}" opacity="0.4"/><circle cx="${cx + r * 0.05}" cy="${cy + r * 0.45}" r="${r * 0.12}" fill="#${cd}" opacity="0.4"/>
+  <circle cx="${cx - r * 0.4}" cy="${cy - r * 0.4}" r="${r * 0.22}" fill="#FFFFFF" opacity="0.45"/>`;
+}
+function doc(x, y, w, h, lineC = "CBD5E1", n = 5, headC) {
+  let ls = "";
+  const top = headC ? 34 : 18;
+  for (let i = 0; i < n; i++) ls += `<rect x="${x + 16}" y="${y + top + i * 16}" width="${(w - 32) * (i % 3 === 2 ? 0.6 : 1)}" height="7" rx="3.5" fill="#${lineC}"/>`;
+  const head = headC ? `<rect x="${x}" y="${y}" width="${w}" height="24" rx="10" fill="#${headC}"/><rect x="${x}" y="${y + 12}" width="${w}" height="12" fill="#${headC}"/>` : "";
+  return `${shadow(x + w / 2, y + h + 6, w * 0.45, 6)}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#FFFFFF" stroke="#0F2A38" stroke-opacity="0.1" stroke-width="2"/>${head}${ls}`;
+}
+const checkBadge = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#${c}"/><polyline points="${cx - r * 0.45},${cy} ${cx - r * 0.1},${cy + r * 0.35} ${cx + r * 0.5},${cy - r * 0.35}" fill="none" stroke="#FFFFFF" stroke-width="${r * 0.28}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const xBadge = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#${c}"/><path d="M${cx - r * 0.38} ${cy - r * 0.38} L${cx + r * 0.38} ${cy + r * 0.38} M${cx + r * 0.38} ${cy - r * 0.38} L${cx - r * 0.38} ${cy + r * 0.38}" stroke="#FFFFFF" stroke-width="${r * 0.28}" stroke-linecap="round"/>`;
+function gear(cx, cy, r, teeth, c, inner = "FFFFFF") {
+  let pts = [];
+  for (let i = 0; i < teeth * 2; i++) {
+    const a = (i / (teeth * 2)) * Math.PI * 2, rr = i % 2 === 0 ? r : r * 0.8;
+    const a1 = a - Math.PI / (teeth * 4), a2 = a + Math.PI / (teeth * 4);
+    pts.push(`${cx + Math.cos(a1) * rr},${cy + Math.sin(a1) * rr}`, `${cx + Math.cos(a2) * rr},${cy + Math.sin(a2) * rr}`);
+  }
+  return `<polygon points="${pts.join(" ")}" fill="#${c}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.38}" fill="#${inner}"/>`;
+}
+
+// ------------------------------------------------------------------ illustrations
+const I = {};
+
+I.superbug = () => svg(`${blob("FFEDD5")}${shadow(165, 205, 95)}
+  ${bacillus(150, 120, 150, 58, -18, "F97316", "9A3412", "gB")}
+  ${coccus(240, 72, 18, "gC", "9A3412")}${coccus(262, 92, 14, "gC", "9A3412")}${coccus(238, 104, 12, "gC", "9A3412")}
+  <path d="M84 70 L118 56 L152 70 L152 100 C152 124 136 138 118 146 C100 138 84 124 84 100 Z" fill="url(#gS)" stroke="#FFFFFF" stroke-width="4" transform="translate(-30 52) scale(0.85)"/>
+  <path d="M83 120 l7 8 l14 -15" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-12 18)"/>
+  ${capsule(250, 175, 64, 24, -35, "14B8A6")}
+  <path d="M215 160 l-14 -6 M212 172 l-16 0 M218 184 l-13 7" stroke="#C2410C" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  ${xBadge(286, 150, 13, "DC2626")}`,
+  lg("gB", "FDBA74", "EA580C") + rg("gC", "FDE68A", "F59E0B") + lg("gS", "FB923C", "C2410C"));
+
+I.virusVsPill = () => svg(`${blob("FFEDD5")}${shadow(95, 200, 55)}${shadow(235, 200, 55)}
+  ${virus(95, 118, 46, "gV", "BE185D")}
+  ${capsule(235, 120, 110, 40, -30, "0EA5E9")}
+  <circle cx="165" cy="120" r="24" fill="#FFFFFF" stroke="#DC2626" stroke-width="6"/><line x1="148" y1="137" x2="182" y2="103" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+  ${sparkle(40, 45, 18, "F97316", 0.8)}${sparkle(290, 50, 14, "F97316", 0.6)}`,
+  rg("gV", "F9A8D4", "DB2777"));
+
+I.goal = () => svg(`${blob("FFEDD5")}${shadow(140, 212, 80)}
+  <rect x="78" y="40" width="124" height="166" rx="14" fill="#C2410C"/><rect x="88" y="56" width="104" height="142" rx="8" fill="#FFFFFF"/>
+  <rect x="114" y="30" width="52" height="22" rx="8" fill="#9A3412"/>
+  ${[0, 1, 2].map((i) => `${checkBadge(108, 86 + i * 38, 11, "16A34A")}<rect x="126" y="${80 + i * 38}" width="56" height="9" rx="4.5" fill="#CBD5E1"/>`).join("")}
+  ${shadow(245, 210, 45, 6)}
+  <circle cx="245" cy="150" r="52" fill="#FFFFFF" stroke="#FED7AA" stroke-width="4"/><circle cx="245" cy="150" r="38" fill="#F97316"/><circle cx="245" cy="150" r="25" fill="#FFFFFF"/><circle cx="245" cy="150" r="12" fill="#C2410C"/>
+  <line x1="245" y1="150" x2="296" y2="104" stroke="#0F2A38" stroke-width="5" stroke-linecap="round"/><path d="M296 104 l-2 -16 l14 10 z M296 104 l16 2 l-10 12 z" fill="#0F766E"/>`);
+
+I.gears = () => svg(`${blob("CCFBF1")}${shadow(160, 210, 100)}
+  ${gear(125, 120, 62, 10, "0F766E")}${gear(215, 88, 40, 8, "4338CA")}${gear(222, 170, 30, 7, "14B8A6")}
+  <path d="M60 60 a 110 110 0 0 1 60 -30" stroke="#0F766E" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+  ${sparkle(125, 120, 34, "14B8A6")}${sparkle(275, 45, 20, "4338CA", 0.8)}${sparkle(50, 190, 16, "14B8A6", 0.7)}`);
+
+I.laptop = () => svg(`${blob("E0E7FF")}${shadow(160, 214, 120)}
+  <rect x="62" y="40" width="196" height="132" rx="12" fill="#1E1B4B"/><rect x="72" y="50" width="176" height="112" rx="6" fill="#F8FAFC"/>
+  <path d="M40 176 H280 L266 200 H54 Z" fill="#CBD5E1"/><rect x="138" y="176" width="44" height="6" rx="3" fill="#94A3B8"/>
+  <rect x="150" y="62" width="88" height="26" rx="10" fill="#4338CA"/><rect x="160" y="72" width="62" height="6" rx="3" fill="#C7D2FE"/>
+  ${sparkle(92, 106, 16, "C2410C")}
+  <rect x="104" y="96" width="120" height="50" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="114" y="106" width="96" height="6" rx="3" fill="#A5B4FC"/><rect x="114" y="118" width="80" height="6" rx="3" fill="#CBD5E1"/><rect x="114" y="130" width="60" height="6" rx="3" fill="#CBD5E1"/>
+  ${sparkle(282, 52, 22, "4338CA", 0.9)}${sparkle(40, 70, 14, "818CF8", 0.8)}`);
+
+I.writing = () => svg(`${blob("E0E7FF")}
+  ${doc(70, 34, 150, 176, "C7D2FE", 7, "4338CA")}
+  ${capsule(110, 46, 30, 12, 0, "14B8A6")}<rect x="132" y="42" width="60" height="7" rx="3.5" fill="#FFFFFF" opacity="0.85"/>
+  <g transform="translate(232 150) rotate(40)"><rect x="-10" y="-80" width="20" height="110" rx="6" fill="#F59E0B"/><rect x="-10" y="-80" width="20" height="18" rx="6" fill="#FCA5A5"/><rect x="-10" y="-66" width="20" height="6" fill="#94A3B8"/><path d="M-10 30 L0 52 L10 30 Z" fill="#FDE68A"/><path d="M-4 43 L0 52 L4 43 Z" fill="#1E1B4B"/></g>
+  <path d="M150 196 q 14 -10 28 0 t 28 0" stroke="#4338CA" stroke-width="3" fill="none" stroke-linecap="round"/>
+  ${sparkle(268, 58, 24, "4338CA")}${sparkle(46, 120, 16, "818CF8", 0.8)}`);
+
+I.review = () => svg(`${blob("E0E7FF")}
+  ${doc(60, 36, 150, 176, "CBD5E1", 7)}
+  <rect x="76" y="68" width="82" height="7" rx="3.5" fill="#FCA5A5"/><rect x="76" y="116" width="100" height="7" rx="3.5" fill="#FCA5A5"/>
+  ${xBadge(190, 72, 10, "DC2626")}${checkBadge(190, 96, 10, "16A34A")}${xBadge(196, 120, 10, "F59E0B")}
+  ${shadow(232, 214, 40, 6)}
+  <line x1="248" y1="160" x2="290" y2="206" stroke="#1E1B4B" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="222" cy="132" r="46" fill="#EEF2FF" fill-opacity="0.75" stroke="#4338CA" stroke-width="10"/>
+  <path d="M200 118 a 26 26 0 0 1 22 -12" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
+  ${sparkle(282, 50, 22, "4338CA")}`);
+
+I.pharmacy = () => svg(`${blob("DCFCE7")}${shadow(160, 212, 120)}
+  <rect x="70" y="40" width="70" height="24" rx="6" fill="#166534"/><rect x="62" y="60" width="86" height="148" rx="16" fill="url(#gBo)"/>
+  <rect x="72" y="96" width="66" height="70" rx="8" fill="#FFFFFF"/><rect x="99" y="108" width="12" height="40" rx="3" fill="#16A34A"/><rect x="85" y="122" width="40" height="12" rx="3" fill="#16A34A"/>
+  <rect x="74" y="70" width="10" height="120" rx="5" fill="#FFFFFF" opacity="0.3"/>
+  ${doc(168, 62, 108, 140, "BBF7D0", 5, "15803D")}${checkBadge(258, 186, 16, "16A34A")}
+  ${capsule(170, 212, 54, 20, -15, "F97316")}${capsule(115, 222, 44, 16, 20, "0EA5E9")}
+  ${sparkle(292, 46, 20, "15803D")}`,
+  lg("gBo", "FB923C", "C2410C"));
+
+I.beforeAfter = () => svg(`${blob("DCFCE7")}
+  ${doc(30, 58, 100, 130, "E2E8F0", 6)}${xBadge(120, 64, 15, "94A3B8")}
+  ${doc(190, 40, 110, 150, "BBF7D0", 7, "15803D")}${checkBadge(292, 48, 17, "16A34A")}
+  <path d="M140 124 H172" stroke="#15803D" stroke-width="8" stroke-linecap="round"/><path d="M164 110 L182 124 L164 138" fill="none" stroke="#15803D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  ${sparkle(250, 214, 18, "15803D", 0.8)}${sparkle(150, 60, 14, "4ADE80", 0.8)}`);
+
+I.scale = () => svg(`${blob("FEF3C7")}${shadow(160, 214, 70)}
+  <rect x="154" y="50" width="12" height="150" rx="6" fill="#92400E"/><rect x="110" y="196" width="100" height="14" rx="7" fill="#B45309"/>
+  <g transform="rotate(-8 160 64)"><rect x="56" y="58" width="208" height="12" rx="6" fill="#B45309"/>
+  <line x1="76" y1="70" x2="56" y2="128" stroke="#92400E" stroke-width="3"/><line x1="76" y1="70" x2="96" y2="128" stroke="#92400E" stroke-width="3"/>
+  <line x1="244" y1="70" x2="224" y2="128" stroke="#92400E" stroke-width="3"/><line x1="244" y1="70" x2="264" y2="128" stroke="#92400E" stroke-width="3"/>
+  <path d="M46 128 H106 a 30 18 0 0 1 -60 0 Z" fill="#F59E0B"/><path d="M214 128 H274 a 30 18 0 0 1 -60 0 Z" fill="#F59E0B"/>
+  ${checkBadge(76, 108, 18, "16A34A")}${xBadge(244, 108, 16, "DC2626")}</g>
+  <circle cx="160" cy="54" r="12" fill="#FDE68A" stroke="#92400E" stroke-width="3"/>
+  ${sparkle(290, 190, 18, "F59E0B", 0.8)}`);
+
+I.bulb = () => svg(`${blob("FEF3C7")}${shadow(160, 216, 40)}
+  ${[0, 1, 2, 3, 4, 5, 6].map((i) => { const a = (-160 + i * 23.3) * Math.PI / 180; return `<line x1="${160 + Math.cos(a) * 78}" y1="${100 + Math.sin(a) * 78}" x2="${160 + Math.cos(a) * 98}" y2="${100 + Math.sin(a) * 98}" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>`; }).join("")}
+  <circle cx="160" cy="100" r="56" fill="url(#gL)"/><path d="M130 140 Q 140 160 140 170 H180 Q 180 160 190 140 Z" fill="url(#gL)"/>
+  <path d="M144 120 Q 160 96 176 120" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.9"/><line x1="160" y1="120" x2="160" y2="166" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <rect x="138" y="172" width="44" height="12" rx="5" fill="#64748B"/><rect x="140" y="186" width="40" height="12" rx="5" fill="#475569"/><rect x="150" y="200" width="20" height="8" rx="4" fill="#334155"/>
+  <circle cx="140" cy="80" r="12" fill="#FFFFFF" opacity="0.5"/>
+  ${sparkle(268, 168, 22, "B45309")}${sparkle(52, 172, 16, "F59E0B")}`,
+  rg("gL", "FEF9C3", "F59E0B"));
+
+I.rocket = () => svg(`${blob("14B8A6", 160, 120, 108, 0.16)}
+  ${sparkle(60, 50, 16, "FFFFFF", 0.8)}${sparkle(270, 70, 12, "A5B4FC")}${sparkle(250, 190, 18, "5EEAD4")}${sparkle(80, 180, 10, "FCD34D")}
+  <g transform="rotate(35 160 120)">
+  <path d="M146 176 Q160 222 174 176 Z" fill="#F97316"/><path d="M151 176 Q160 206 169 176 Z" fill="#FCD34D"/>
+  <path d="M136 150 L112 182 L140 172 Z" fill="#4338CA"/><path d="M184 150 L208 182 L180 172 Z" fill="#4338CA"/>
+  <path d="M160 26 C 196 60 196 140 184 176 H136 C 124 140 124 60 160 26 Z" fill="url(#gR)"/>
+  <path d="M160 26 C 174 39 183 54 188 70 H132 C 137 54 146 39 160 26 Z" fill="#14B8A6"/>
+  <circle cx="160" cy="104" r="18" fill="#0F2A38" stroke="#5EEAD4" stroke-width="5"/><circle cx="154" cy="98" r="5" fill="#FFFFFF" opacity="0.6"/>
+  <rect x="152" y="176" width="16" height="6" fill="#94A3B8"/></g>`,
+  lg("gR", "FFFFFF", "CBD5E1", 1, 0));
+
+I.books = () => svg(`${blob("E0F2FE")}${shadow(150, 214, 110)}
+  <rect x="50" y="176" width="190" height="30" rx="5" fill="#0369A1"/><rect x="60" y="182" width="170" height="18" rx="3" fill="#F8FAFC"/>
+  <rect x="64" y="146" width="170" height="30" rx="5" fill="#15803D"/><rect x="74" y="152" width="150" height="18" rx="3" fill="#F8FAFC"/>
+  <rect x="56" y="116" width="160" height="30" rx="5" fill="#C2410C"/><rect x="66" y="122" width="140" height="18" rx="3" fill="#F8FAFC"/>
+  <rect x="190" y="116" width="8" height="30" fill="#FDE68A"/><rect x="110" y="176" width="8" height="30" fill="#FDE68A"/>
+  <circle cx="246" cy="84" r="46" fill="url(#gG)" stroke="#075985" stroke-width="3"/>
+  <ellipse cx="246" cy="84" rx="20" ry="46" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/><line x1="200" y1="84" x2="292" y2="84" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+  <path d="M206 62 H286 M206 106 H286" stroke="#FFFFFF" stroke-width="3" opacity="0.6"/>
+  <path d="M232 60 q 12 6 8 18 q -10 6 -16 -4 z M252 92 q 14 0 14 12 q -10 8 -18 -2 z" fill="#4ADE80" opacity="0.9"/>
+  ${sparkle(90, 70, 22, "0369A1")}`,
+  rg("gG", "7DD3FC", "0284C7"));
+
+// big composition for agenda left panel (dark background)
+I.microbes = () => svg(`${shadow(160, 216, 120, 8, 0.25)}
+  ${bacillus(120, 140, 130, 48, -25, "F97316", "9A3412", "gB")}
+  ${virus(240, 92, 30, "gV", "BE185D", 10)}
+  ${capsule(220, 186, 96, 34, -20, "14B8A6")}
+  ${coccus(60, 70, 16, "gC", "9A3412")}${coccus(84, 58, 12, "gC", "9A3412")}
+  ${sparkle(290, 170, 20, "5EEAD4")}${sparkle(170, 40, 14, "A5B4FC")}`,
+  lg("gB", "FDBA74", "EA580C") + rg("gC", "FDE68A", "F59E0B") + rg("gV", "F9A8D4", "DB2777"));
+
+// hero for thank-you slide (dark bg)
+I.shield = () => svg(`${blob("14B8A6", 160, 120, 110, 0.15)}
+  <path d="M160 22 L236 50 V112 C236 160 204 196 160 216 C116 196 84 160 84 112 V50 Z" fill="url(#gSh)" stroke="#5EEAD4" stroke-width="5"/>
+  <path d="M160 40 L220 62 V112 C220 150 196 178 160 196 Z" fill="#FFFFFF" opacity="0.12"/>
+  ${capsule(160, 116, 100, 36, -40, "F97316")}
+  ${sparkle(268, 60, 26, "5EEAD4")}${sparkle(56, 80, 18, "A5B4FC")}${sparkle(262, 190, 14, "FCD34D")}
+  ${bacillus(78, 184, 44, 18, 20, "F97316", "9A3412", "gB")}`,
+  lg("gSh", "14B8A6", "0F766E") + lg("gB", "FDBA74", "EA580C"));
+
+// small floating sprites for the title slide
+I.spCapsule = () => svg(capsule(60, 60, 100, 36, -35, "14B8A6"), "", 120, 120);
+I.spCapsule2 = () => svg(capsule(60, 60, 90, 32, 25, "F97316"), "", 120, 120);
+I.spBact = () => svg(bacillus(60, 60, 70, 28, 30, "F97316", "9A3412", "gB"), lg("gB", "FDBA74", "EA580C"), 120, 120);
+I.spVirus = () => svg(virus(60, 60, 30, "gV", "BE185D", 10), rg("gV", "F9A8D4", "DB2777"), 120, 120);
+
+
+
+const illo = (name, alt = "") => `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(I[name]())}" alt="${alt}" loading="lazy">`;
+
+/* ======================= DATA ======================= */
+const C = { clay:"#C15F3C", violet:"#6D28D9", blue:"#1D4ED8", green:"#15803D", amber:"#B45309", rose:"#BE185D", teal:"#0F766E", red:"#DC2626", orange:"#C2410C", indigo:"#4338CA", sky:"#0369A1" };
+const promptBox = (t) => `<div class="quote"><button class="copy" data-copy="${encodeURIComponent(t)}">Sao chép</button>${t}</div>`;
+const li = (items, color) => `<ul class="list">${items.map((x, i) => `<li><span class="d" style="background:${color}">${i + 1}</span><span>${x}</span></li>`).join("")}</ul>`;
+const ck = (items, color, sym = "✓") => `<ul class="list">${items.map((x) => `<li><span class="d" style="background:${color}">${sym}</span><span>${x}</span></li>`).join("")}</ul>`;
+const callout = (icon, html, bg) => `<div class="callout" style="background:${bg}"><span class="i">${icon}</span><div>${html}</div></div>`;
+
+const LESSONS = {
+  b1: {
+    title: "Giới thiệu công cụ AI Claude", short: "Bài 1 · Claude AI", color: C.clay, hero: "b1", img: "laptop",
+    desc: "Trợ lý AI thông minh cho học tập & nghiên cứu: hiểu sâu hơn, học nhanh hơn, dùng có trách nhiệm.",
+    sections: [
+      { t: "Claude AI là gì?", s: "Khái niệm và thông tin cơ bản", c: C.clay, html: `
+        <p><b>Claude</b> là trợ lý AI do công ty <b>Anthropic</b> (Mỹ) phát triển, có khả năng trò chuyện, đọc hiểu tài liệu, phân tích, lập luận và viết nội dung bằng nhiều ngôn ngữ, trong đó có <b>tiếng Việt</b>.</p>
+        <div class="grid g4">
+          <div class="tile"><div class="big" style="color:${C.clay}">Anthropic</div><div class="muted">Công ty nghiên cứu AI phát triển Claude</div></div>
+          <div class="tile"><div class="big" style="color:${C.clay}">2023</div><div class="muted">Năm Claude ra mắt công chúng</div></div>
+          <div class="tile"><div class="big" style="color:${C.clay}">Đa nền tảng</div><div class="muted">Web claude.ai, ứng dụng điện thoại và máy tính</div></div>
+          <div class="tile"><div class="big" style="color:${C.clay}">Tiếng Việt</div><div class="muted">Hiểu và trả lời tự nhiên</div></div>
+        </div>
+        ${callout("❝", "<b>Mục tiêu của Claude:</b> trở thành trợ lý <i>hữu ích, trung thực và vô hại</i> (Helpful · Honest · Harmless).", "var(--clay-t)")}` },
+      { t: "Dòng mô hình Claude", s: "Haiku · Sonnet · Opus", c: C.clay, html: `
+        <div class="grid g3">
+          <div class="tile"><b style="font-family:var(--serif);font-size:22px">Haiku</b><span class="pill" style="background:#E08B6B">Nhanh & nhẹ</span><p class="muted mt-s">Câu hỏi ngắn, tra cứu nhanh, tóm tắt đơn giản.</p></div>
+          <div class="tile"><b style="font-family:var(--serif);font-size:22px">Sonnet</b><span class="pill" style="background:${C.clay}">Cân bằng</span><p class="muted mt-s">Thông minh và nhanh, phù hợp hầu hết nhu cầu học tập hằng ngày.</p></div>
+          <div class="tile" style="background:var(--navy);color:#fff"><b style="font-family:var(--serif);font-size:22px">Opus</b><span class="pill" style="background:#8A3A1F">Mạnh nhất</span><p class="mt-s" style="color:#CBD5E1;font-size:14px">Phân tích sâu, lập luận nhiều bước, xử lý tài liệu phức tạp.</p></div>
+        </div>
+        ${callout("💡", "Tên gọi gợi độ lớn của tác phẩm: <b>Haiku</b> (thơ ngắn) → <b>Sonnet</b> (thơ 14 dòng) → <b>Opus</b> (tác phẩm lớn).", "var(--clay-t)")}` },
+      { t: "Vì sao sinh viên nên dùng Claude?", s: "Từ thách thức đến giải pháp", c: C.clay, html: `
+        <div class="myth"><div style="background:var(--surface2)"><b>Tài liệu dài, khó tổng hợp</b><div class="muted">Giáo trình, bài báo hàng trăm trang</div></div><div class="arrow">→</div><div style="background:var(--clay-t)"><b>Đọc & tóm tắt tài liệu</b><div class="muted">Tải PDF lên, nhận ý chính nhanh chóng</div></div></div>
+        <div class="myth"><div style="background:var(--surface2)"><b>Kiến thức chuyên ngành khó</b><div class="muted">Thuật ngữ, cơ chế thuốc phức tạp</div></div><div class="arrow">→</div><div style="background:var(--clay-t)"><b>Giải thích từng bước</b><div class="muted">Diễn giải dễ hiểu, hỏi lại thoải mái</div></div></div>
+        <div class="myth"><div style="background:var(--surface2)"><b>Khó tự kiểm tra kiến thức</b><div class="muted">Thiếu câu hỏi ôn luyện phù hợp</div></div><div class="arrow">→</div><div style="background:var(--clay-t)"><b>Tạo câu hỏi ôn tập</b><div class="muted">Trắc nghiệm, flashcard theo bài học</div></div></div>` },
+      { t: "6 tính năng nổi bật", s: "Bộ công cụ cho việc học", c: C.violet, html: `
+        <div class="grid g3">
+          ${[["💬", "Trò chuyện & giải thích", "Hỏi đáp tự nhiên, giải thích từng bước theo trình độ của bạn"], ["📄", "Đọc & phân tích tài liệu", "Đọc PDF, hình ảnh, bảng biểu và tóm tắt ý chính"], ["📁", "Projects", "Lưu tài liệu từng môn học làm kiến thức nền cho cuộc trò chuyện"], ["🧩", "Artifacts", "Tạo bảng, sơ đồ, flashcard, trang tương tác ngay trong khung chat"], ["🌐", "Tìm kiếm web", "Tra cứu thông tin mới, kèm đường dẫn nguồn để kiểm chứng"], ["✍️", "Viết & chỉnh sửa", "Lập dàn ý, sửa lỗi diễn đạt, góp ý cho báo cáo"]]
+            .map(([i, t, d]) => `<div class="tile"><div style="font-size:26px">${i}</div><b>${t}</b><div class="muted">${d}</div></div>`).join("")}
+        </div>` },
+      { t: "5 bước bắt đầu với Claude", s: "Chỉ cần một tài khoản email", c: C.blue, html: `
+        <div class="steps">${[["Truy cập & đăng nhập", "Vào claude.ai hoặc mở ứng dụng Claude"], ["Tạo Project môn học", "Ví dụ: “Dược lý 1”"], ["Tải tài liệu lên", "Giáo trình, slide bài giảng, bài báo"], ["Đặt câu hỏi rõ ràng", "Nêu bối cảnh và yêu cầu cụ thể"], ["Kiểm chứng & lưu lại", "Đối chiếu tài liệu gốc trước khi dùng"]]
+          .map(([t, d], i) => `<div class="step"><span class="k" style="background:${C.blue}">${i + 1}</span><div><b>${t}</b><div class="muted">${d}</div></div></div>`).join("")}</div>
+        ${callout("💡", "<b>Mẹo:</b> nếu câu trả lời chưa đúng ý, hãy phản hồi ngay (“ngắn gọn hơn”, “cho ví dụ”, “trình bày dạng bảng”), Claude sẽ điều chỉnh.", "var(--blue-t)")}` },
+      { t: "Công thức viết câu lệnh hiệu quả", s: "Vai trò + Bối cảnh + Nhiệm vụ + Định dạng", c: C.blue, html: `
+        <div class="row" style="margin-bottom:12px">
+          <span class="pill" style="background:${C.clay}">Vai trò</span>+<span class="pill" style="background:${C.violet}">Bối cảnh</span>+<span class="pill" style="background:${C.blue}">Nhiệm vụ</span>+<span class="pill" style="background:${C.green}">Định dạng</span>
+        </div>
+        ${promptBox("Bạn là giảng viên Dược lý. Mình là sinh viên năm 2 đang ôn thi giữa kỳ. Hãy giải thích cơ chế tác dụng của nhóm thuốc ức chế men chuyển (ACE) dưới dạng bảng gồm: cơ chế, chỉ định, tác dụng phụ thường gặp.")}
+        <p class="mt-s muted">👉 Luyện tập công thức này trong mục <a href="#lab"><b>Prompt Lab</b></a>.</p>` },
+      { t: "Ứng dụng trong ngành Dược", s: "Câu lệnh mẫu cho sinh viên Dược", c: C.green, html: `
+        <div class="grid g2">
+          ${[["Tóm tắt", "Tóm tắt file giáo trình chương Kháng sinh β-lactam thành 5 ý chính."], ["Giải thích", "Giải thích cơ chế tác dụng của Paracetamol như đang dạy người mới học."], ["So sánh", "Lập bảng so sánh Ibuprofen và Paracetamol: chỉ định, tác dụng phụ, lưu ý."], ["Ôn tập", "Hỏi mình 10 câu trắc nghiệm về thuốc hạ huyết áp, chấm điểm và giải thích."], ["Flashcard", "Tạo bộ flashcard tương tác 20 thẻ: tên biệt dược – hoạt chất."], ["Tra cứu", "Tìm thông tin mới nhất về khuyến cáo điều trị tăng huyết áp, ghi rõ nguồn."]]
+            .map(([t, p]) => `<div><span class="pill" style="background:${C.green};margin-bottom:8px">${t}</span>${promptBox(p)}</div>`).join("")}
+        </div>
+        ${callout("⚠️", "<b>Lưu ý:</b> Claude là công cụ hỗ trợ học tập, không thay thế dược sĩ, bác sĩ hay chuyên gia y tế.", "var(--amber-t)")}` },
+      { t: "Đánh giá & sử dụng có trách nhiệm", s: "Ưu điểm, hạn chế, nên và không nên", c: C.rose, html: `
+        <div class="grid g2">
+          <div class="tile" style="background:var(--green-t)"><b style="color:${C.green}">ƯU ĐIỂM</b>${ck(["Giải thích mạch lạc, tiếng Việt tự nhiên", "Đọc được tài liệu dài: PDF, hình ảnh, bảng biểu", "Đa năng: viết, phân tích, lập bảng, tạo flashcard", "Chú trọng an toàn và trung thực"], C.green)}</div>
+          <div class="tile" style="background:var(--rose-t)"><b style="color:${C.red}">HẠN CHẾ</b>${ck(["Vẫn có thể trả lời sai (“ảo giác”), cần kiểm chứng", "Gói miễn phí giới hạn lượt dùng", "Kiến thức có mốc thời gian, cần bật tìm kiếm web", "Không thay thế chuyên gia y tế"], C.red, "!")}</div>
+          <div class="tile"><b style="color:${C.green}">👍 NÊN</b>${ck(["Dùng để hiểu bài, ôn tập, tự kiểm tra", "Hỏi lại, yêu cầu giải thích từng bước", "Đối chiếu với giáo trình, Dược thư Quốc gia", "Ghi rõ khi sử dụng AI theo quy định của trường"], C.green)}</div>
+          <div class="tile"><b style="color:${C.red}">👎 KHÔNG NÊN</b>${ck(["Chép nguyên văn câu trả lời để nộp bài", "Tải lên thông tin bệnh nhân, dữ liệu nhạy cảm", "Dùng câu trả lời để tư vấn dùng thuốc cho người khác", "Tin tuyệt đối vào liều dùng do AI đưa ra"], C.red, "✕")}</div>
+        </div>` },
+    ],
+  },
+  b2: {
+    title: "Ứng dụng AI xây dựng hướng dẫn sử dụng kháng sinh hợp lý", short: "Bài 2 · Kháng sinh", color: C.teal, hero: "b2", img: "superbug",
+    desc: "Quy trình dùng prompt để tạo nội dung giáo dục sức khỏe có kiểm chứng: phòng chống kháng kháng sinh trong cộng đồng.",
+    sections: [
+      { t: "Kháng kháng sinh – “đại dịch thầm lặng”", s: "Bối cảnh và bài toán", c: C.orange, html: `
+        <div class="grid g4">
+          ${[["1,27 triệu", "ca tử vong trực tiếp do vi khuẩn kháng thuốc (2019)"], ["4,95 triệu", "ca tử vong có liên quan đến vi khuẩn kháng thuốc (2019)"], ["39 triệu", "ca tử vong dự báo do kháng thuốc giai đoạn 2025–2050"], ["Top 10", "mối đe dọa sức khỏe cộng đồng toàn cầu theo WHO"]]
+            .map(([n, d]) => `<div class="tile"><div class="big" style="color:${C.orange}">${n}</div><div class="muted">${d}</div></div>`).join("")}
+        </div>
+        <p class="muted mt-s"><i>Nguồn: Antimicrobial Resistance Collaborators – The Lancet (2022, 2024); WHO.</i></p>
+        ${callout("📍", "<b>Tại Việt Nam:</b> tình trạng tự mua kháng sinh không có đơn và dùng sai cách vẫn còn phổ biến, góp phần làm gia tăng kháng thuốc.", "var(--amber-t)")}
+        ${callout("🎯", "<b>Bài toán:</b> dùng AI xây dựng hướng dẫn sử dụng kháng sinh hợp lý cho người dân: rõ ràng, an toàn, có căn cứ.", "var(--teal-t)")}` },
+      { t: "Những hiểu lầm phổ biến", s: "Hiểu lầm → Sự thật", c: C.orange, html:
+        [["“Bị cảm cúm, uống kháng sinh cho nhanh khỏi.”", "Kháng sinh chỉ diệt vi khuẩn, không có tác dụng với virus gây cảm cúm."], ["“Thấy đỡ là có thể ngừng thuốc.”", "Dùng đúng liều, đúng thời gian theo chỉ định của bác sĩ."], ["“Dùng lại đơn cũ, hoặc thuốc của người nhà.”", "Mỗi lần bệnh khác nhau, cần được thăm khám và kê đơn riêng."], ["“Kháng sinh càng mạnh càng tốt.”", "Dùng kháng sinh không cần thiết thúc đẩy vi khuẩn kháng thuốc."]]
+          .map(([m, f]) => `<div class="myth"><div style="background:var(--rose-t)">❌ <i>${m}</i></div><div class="arrow">→</div><div style="background:var(--green-t)">✅ ${f}</div></div>`).join("") },
+      { t: "Mục tiêu & phạm vi tài liệu", s: "Xác định rõ trước khi giao việc cho AI", c: C.orange, html: `
+        <div class="grid g4">
+          ${[["🎯", "Mục tiêu", "Tài liệu giáo dục sức khỏe chính xác, dễ hiểu, hỗ trợ truyền thông tại nhà thuốc"], ["👥", "Đối tượng", "Người dân, người bệnh, không có chuyên môn y tế"], ["🤖", "Công cụ", "Claude AI kết hợp nguồn y khoa chính thống"], ["🛡️", "Giới hạn", "Không chẩn đoán, không kê đơn, không nêu tên thuốc hay liều dùng"]]
+            .map(([i, t, d]) => `<div class="tile"><div style="font-size:24px">${i}</div><b>${t}</b><div class="muted">${d}</div></div>`).join("")}
+        </div>
+        <p class="mt-s"><b>Tiêu chí chất lượng:</b> <span class="chip">Chính xác</span><span class="chip">Dễ hiểu</span><span class="chip">An toàn</span><span class="chip">Có nguồn</span></p>` },
+      { t: "Quy trình 7 bước ứng dụng AI", s: "Có vòng lặp cải tiến", c: C.teal, html: `
+        <div class="steps">${[["Xác định đối tượng", "Người dân, người bệnh"], ["Xác định nội dung", "Các phần cần có"], ["Viết prompt ban đầu", "Vai trò, bối cảnh, giới hạn"], ["AI tạo nội dung", "Claude soạn bản nháp"], ["Đánh giá câu trả lời", "Rõ ràng? An toàn?"], ["Kiểm chứng nguồn", "WHO, Bộ Y tế, Dược thư"], ["Hoàn thiện hướng dẫn", "Chốt bản cuối"]]
+          .map(([t, d], i) => `<div class="step"><span class="k" style="background:${i >= 3 && i <= 5 ? C.indigo : C.teal}">${i + 1}</span><div><b>${t}</b><div class="muted">${d}</div></div></div>`).join("")}</div>
+        ${callout("🔄", "<b>Vòng lặp cải tiến:</b> bước 4 → 6 được lặp lại cho đến khi nội dung đạt đủ 4 tiêu chí.", "var(--violet-t)")}` },
+      { t: "Hệ thống 3 prompt", s: "Khung nội dung → Hướng dẫn → Phản biện", c: C.indigo, html: `
+        <h3>Prompt số 1 – Xây dựng khung nội dung</h3>
+        ${promptBox("Bạn là dược sĩ làm công tác giáo dục sức khỏe cộng đồng. Hãy xây dựng dàn ý cho tài liệu hướng dẫn sử dụng kháng sinh hợp lý, dành cho người dân không có chuyên môn y tế. Yêu cầu: nêu mục tiêu, đối tượng và các phần chính; đánh dấu nội dung cần kiểm chứng; đề xuất nguồn tham khảo uy tín (WHO, Bộ Y tế). Không chẩn đoán, không kê đơn.")}
+        <p class="mt-s"><b>Kết quả:</b> dàn ý 6 phần</p>
+        ${li(["Kháng sinh là gì, khi nào cần dùng", "Kháng kháng sinh và hậu quả", "Nguyên tắc dùng kháng sinh an toàn", "Những sai lầm thường gặp", "Phòng ngừa nhiễm khuẩn", "Khi nào cần gặp bác sĩ, dược sĩ"], C.indigo)}
+        <h3 class="mt">Prompt số 2 – Tạo hướng dẫn thực hành</h3>
+        ${promptBox("Dựa trên dàn ý đã thống nhất, hãy viết tờ hướng dẫn 1 trang bằng ngôn ngữ dễ hiểu, gồm: 5 nguyên tắc vàng, sai lầm thường gặp, dấu hiệu cần đi khám. Không nêu tên thuốc hay liều dùng. Cuối tài liệu ghi rõ nguồn và lưu ý: tài liệu không thay thế tư vấn của nhân viên y tế.")}
+        <h3 class="mt">Prompt số 3 – Phản biện & cải thiện</h3>
+        ${promptBox("Hãy đóng vai chuyên gia dược lâm sàng, phản biện bản hướng dẫn trên. Lập bảng: nội dung được kiểm tra, vấn đề phát hiện, đề xuất chỉnh sửa, mức độ ưu tiên. Đặc biệt chú ý thông tin có thể khiến người đọc tự điều trị.")}
+        <div class="mt-s" style="overflow-x:auto"><table class="t">
+          <tr><th style="background:${C.indigo}">Nội dung kiểm tra</th><th style="background:${C.indigo}">Vấn đề</th><th style="background:${C.indigo}">Đề xuất</th><th style="background:${C.indigo}">Ưu tiên</th></tr>
+          <tr><td>“Uống đến khi hết triệu chứng”</td><td>Dễ dẫn đến ngừng thuốc sớm</td><td>Sửa: “dùng đúng liều, đúng thời gian theo chỉ định”</td><td style="color:${C.red};font-weight:700">Cao</td></tr>
+          <tr><td>“Kháng sinh giúp khỏi cảm nhanh”</td><td>Sai về mặt khoa học</td><td>Thay: “kháng sinh không có tác dụng với virus”</td><td style="color:${C.red};font-weight:700">Cao</td></tr>
+          <tr><td>Cách xử lý thuốc thừa</td><td>Hướng dẫn chưa phù hợp</td><td>Khuyên hỏi nhà thuốc, cơ sở y tế về cách xử lý</td><td style="color:${C.amber};font-weight:700">Trung bình</td></tr>
+          <tr><td>Phần nguồn tham khảo</td><td>Thiếu, khó kiểm chứng</td><td>Bổ sung WHO, Bộ Y tế, ghi rõ tên tài liệu</td><td style="color:${C.amber};font-weight:700">Trung bình</td></tr>
+        </table></div>` },
+      { t: "Kết quả: tờ hướng dẫn cộng đồng", s: "5 nguyên tắc vàng khi dùng kháng sinh", c: C.green, html: `
+        <div class="grid g2">
+          <div class="tile" style="background:var(--green-t)"><b style="color:${C.green};font-size:17px">💊 5 NGUYÊN TẮC VÀNG</b>
+            ${li(["Chỉ dùng kháng sinh khi có đơn của bác sĩ", "Dùng đúng liều, đúng giờ, đúng thời gian theo chỉ định", "Không dùng lại đơn cũ, không chia sẻ thuốc cho người khác", "Không dùng kháng sinh cho cảm cúm, cảm lạnh do virus", "Phòng nhiễm khuẩn: rửa tay, tiêm chủng, ăn chín uống sôi"], C.green)}</div>
+          <div>
+            <div class="tile"><b>Kháng sinh là gì?</b><div class="muted">Thuốc điều trị nhiễm khuẩn do vi khuẩn. Kháng sinh không có tác dụng với virus.</div></div>
+            <div class="tile mt-s" style="background:var(--rose-t)"><b style="color:${C.red}">⚠️ Đi khám ngay khi có</b>${ck(["Nổi mẩn, ngứa, sưng môi hoặc mặt", "Khó thở, tức ngực", "Tiêu chảy nhiều, kéo dài", "Triệu chứng không đỡ hoặc nặng hơn"], C.red, "!")}</div>
+          </div>
+        </div>
+        <h3 class="mt">Trước và sau khi cải thiện prompt</h3>
+        <div class="grid g2 mt-s">
+          <div class="tile"><span class="pill" style="background:#64748B">Trước</span><p class="mt-s"><i>“Viết hướng dẫn dùng kháng sinh.”</i></p>${ck(["Nội dung chung chung", "Có câu dễ gây tự điều trị", "Không ghi nguồn", "Thiếu cảnh báo an toàn"], C.red, "✕")}</div>
+          <div class="tile" style="background:var(--green-t)"><span class="pill" style="background:${C.green}">Sau</span><p class="mt-s"><i>Có vai trò, đối tượng, giới hạn an toàn, yêu cầu nguồn và bước phản biện</i></p>${ck(["Rõ ràng, hướng dẫn cụ thể", "Cảnh báo an toàn nổi bật", "Ghi rõ nguồn WHO, Bộ Y tế", "Đánh dấu thông tin cần kiểm chứng"], C.green)}</div>
+        </div>` },
+      { t: "Đánh giá & kinh nghiệm viết prompt", s: "Ưu điểm, hạn chế, 7 bài học", c: C.amber, html: `
+        <div class="grid g2">
+          <div class="tile" style="background:var(--green-t)"><b style="color:${C.green}">ƯU ĐIỂM</b>${ck(["Tiết kiệm thời gian soạn thảo", "Dễ hiểu với người không chuyên", "Hệ thống hóa nội dung rõ ràng", "Dễ chuyển thành tờ rơi, infographic"], C.green)}</div>
+          <div class="tile" style="background:var(--rose-t)"><b style="color:${C.red}">HẠN CHẾ</b>${ck(["Không đảm bảo chính xác tuyệt đối", "Nguồn trích dẫn có thể thiếu hoặc sai", "Có thể gợi ý dễ gây tự điều trị", "Phụ thuộc kiểm soát chuyên môn"], C.red, "!")}</div>
+        </div>
+        <h3 class="mt">7 bài học khi viết prompt</h3>
+        ${li(["Prompt càng cụ thể, kết quả càng chính xác", "Xác định rõ vai trò của AI và đối tượng người đọc", "Yêu cầu định dạng đầu ra cụ thể (bảng, danh sách)", "Chia nhỏ bài toán thành nhiều prompt nối tiếp", "Luôn đặt giới hạn an toàn khi làm nội dung y tế", "Dùng prompt phản biện để AI tự phát hiện lỗi", "<b>Người dùng chịu trách nhiệm cuối cùng về nội dung</b>"], C.amber)}
+        ${callout("✦", "<b>AI hỗ trợ mạnh mẽ, nhưng kiểm chứng chuyên môn và nguồn chính thống mới là yếu tố quyết định.</b>", "var(--amber-t)")}` },
+      { t: "Kết luận & tài liệu tham khảo", s: "Thông điệp chính, nguồn kiểm chứng", c: C.sky, html: `
+        <div class="grid g3">
+          <div class="tile"><div class="big" style="color:${C.teal}">01</div><b>AI giúp xây dựng hướng dẫn nhanh, rõ ràng</b></div>
+          <div class="tile"><div class="big" style="color:${C.indigo}">02</div><b>Chất lượng do prompt và kiểm chứng quyết định</b></div>
+          <div class="tile"><div class="big" style="color:${C.amber}">03</div><b>AI không thay thế bác sĩ, dược sĩ</b></div>
+        </div>
+        ${callout("🚀", "<b>Hướng phát triển:</b> infographic, video ngắn và chatbot tư vấn tại nhà thuốc, có kiểm duyệt chuyên môn.", "var(--teal-t)")}
+        <h3 class="mt">Tài liệu tham khảo</h3>
+        ${li(["World Health Organization (WHO). <i>Antimicrobial resistance – Fact sheet.</i>", "Bộ Y tế Việt Nam. <i>Kế hoạch hành động quốc gia về phòng, chống kháng thuốc.</i>", "Antimicrobial Resistance Collaborators. <i>Global burden of bacterial antimicrobial resistance in 2019.</i> The Lancet, 2022.", "GBD 2021 Antimicrobial Resistance Collaborators. <i>Global burden of bacterial AMR 1990–2021 and forecasts to 2050.</i> The Lancet, 2024.", "CDC. <i>Antibiotic Use – Be Antibiotics Aware.</i>", "Bộ Y tế Việt Nam. <i>Dược thư Quốc gia Việt Nam.</i>"], C.sky)}` },
+    ],
+  },
+};
+
+const FLASH = [
+  ["b1", "Claude AI do công ty nào phát triển?", "Anthropic, công ty nghiên cứu AI tại Mỹ."],
+  ["b1", "Claude ra mắt công chúng năm nào?", "Năm 2023."],
+  ["b1", "Ba giá trị Claude hướng tới?", "Hữu ích, trung thực, vô hại (Helpful · Honest · Harmless)."],
+  ["b1", "Haiku, Sonnet, Opus khác nhau thế nào?", "Haiku nhanh & nhẹ · Sonnet cân bằng · Opus mạnh nhất."],
+  ["b1", "Projects dùng để làm gì?", "Lưu tài liệu từng môn học làm kiến thức nền cho cuộc trò chuyện."],
+  ["b1", "Artifacts là gì?", "Tạo bảng, sơ đồ, flashcard, trang tương tác ngay trong khung chat."],
+  ["b1", "Công thức prompt 4 phần?", "Vai trò + Bối cảnh + Nhiệm vụ + Định dạng."],
+  ["b1", "Muốn có thông tin mới nhất thì dùng tính năng nào?", "Tìm kiếm web, kèm đường dẫn nguồn để kiểm chứng."],
+  ["b1", "Câu trả lời chưa đúng ý thì làm gì?", "Phản hồi ngay: “ngắn gọn hơn”, “cho ví dụ”, “trình bày dạng bảng”."],
+  ["b1", "“Ảo giác” của AI là gì?", "Khi AI trả lời sai nhưng nghe rất thuyết phục, vì vậy luôn cần kiểm chứng."],
+  ["b1", "Kể 2 điều KHÔNG nên làm khi dùng Claude", "Chép nguyên văn để nộp bài; tải lên thông tin bệnh nhân, dữ liệu nhạy cảm."],
+  ["b1", "Nguồn nên dùng để đối chiếu thông tin thuốc?", "Giáo trình, Dược thư Quốc gia Việt Nam."],
+  ["b2", "Kháng sinh có tác dụng với tác nhân nào?", "Vi khuẩn. Kháng sinh không có tác dụng với virus."],
+  ["b2", "Số ca tử vong trực tiếp do vi khuẩn kháng thuốc năm 2019?", "Khoảng 1,27 triệu ca (The Lancet, 2022)."],
+  ["b2", "Dự báo tử vong do kháng thuốc 2025–2050?", "Khoảng 39 triệu ca (The Lancet, 2024)."],
+  ["b2", "WHO xếp kháng kháng sinh vào nhóm nào?", "Top 10 mối đe dọa sức khỏe cộng đồng toàn cầu."],
+  ["b2", "5 nguyên tắc vàng dùng kháng sinh?", "Có đơn bác sĩ · Đúng liều, đúng thời gian · Không dùng đơn cũ/chia sẻ · Không dùng cho cảm cúm · Phòng nhiễm khuẩn."],
+  ["b2", "Quy trình ứng dụng AI có mấy bước?", "7 bước, trong đó bước 4 → 6 là vòng lặp cải tiến."],
+  ["b2", "Prompt số 1 dùng để làm gì?", "Xây dựng khung nội dung (dàn ý 6 phần)."],
+  ["b2", "Prompt số 2 dùng để làm gì?", "Tạo hướng dẫn thực hành 1 trang, dễ hiểu, an toàn."],
+  ["b2", "Prompt số 3 dùng để làm gì?", "Phản biện & cải thiện: AI đóng vai chuyên gia dược lâm sàng để soát lỗi."],
+  ["b2", "4 tiêu chí chất lượng của tài liệu?", "Chính xác · Dễ hiểu · An toàn · Có nguồn."],
+  ["b2", "Dấu hiệu cần đi khám ngay khi dùng kháng sinh?", "Nổi mẩn, ngứa, sưng môi/mặt; khó thở; tiêu chảy nhiều; triệu chứng không đỡ hoặc nặng hơn."],
+  ["b2", "Ai chịu trách nhiệm cuối cùng về nội dung do AI tạo?", "Người dùng / người viết tài liệu."],
+];
+
+const QUIZ = {
+  b1: [
+    ["Claude AI do công ty nào phát triển?", ["OpenAI", "Google", "Anthropic", "Microsoft"], 2, "Claude do Anthropic, một công ty nghiên cứu AI tại Mỹ, phát triển."],
+    ["Claude ra mắt công chúng vào năm nào?", ["2019", "2021", "2023", "2025"], 2, "Claude chính thức ra mắt năm 2023."],
+    ["Mô hình nào mạnh nhất trong dòng Claude?", ["Haiku", "Sonnet", "Opus", "Sonata"], 2, "Opus là mô hình mạnh nhất, phù hợp phân tích sâu."],
+    ["Tính năng nào giúp lưu tài liệu môn học làm kiến thức nền?", ["Artifacts", "Projects", "Tìm kiếm web", "Lịch sử chat"], 1, "Projects cho phép lưu tài liệu theo từng môn học."],
+    ["Tính năng tạo bảng, sơ đồ, flashcard tương tác trong khung chat là:", ["Artifacts", "Projects", "Memory", "Plugins"], 0, "Artifacts tạo nội dung tương tác ngay trong cuộc trò chuyện."],
+    ["Công thức prompt 4 phần gồm:", ["Hỏi – Đáp – Sửa – Lưu", "Vai trò – Bối cảnh – Nhiệm vụ – Định dạng", "Mở bài – Thân bài – Kết bài – Nguồn", "Tóm tắt – So sánh – Ôn tập – Tra cứu"], 1, "Vai trò + Bối cảnh + Nhiệm vụ + Định dạng giúp câu trả lời đúng ý hơn."],
+    ["Ba giá trị Claude hướng tới là:", ["Nhanh – Rẻ – Mạnh", "Hữu ích – Trung thực – Vô hại", "Sáng tạo – Tự do – Mở", "Chính xác – Bảo mật – Tốc độ"], 1, "Helpful · Honest · Harmless."],
+    ["Việc nào KHÔNG nên làm khi dùng Claude?", ["Hỏi lại để hiểu rõ hơn", "Đối chiếu với Dược thư", "Tải lên thông tin bệnh nhân", "Yêu cầu trình bày dạng bảng"], 2, "Không tải lên thông tin bệnh nhân hoặc dữ liệu nhạy cảm."],
+    ["Câu trả lời của Claude chưa đúng ý, bạn nên:", ["Bỏ cuộc", "Phản hồi để Claude điều chỉnh", "Chép nguyên văn", "Hỏi lại y hệt câu cũ"], 1, "Phản hồi như “ngắn gọn hơn”, “cho ví dụ” để Claude điều chỉnh."],
+    ["Để cập nhật thông tin mới nhất, nên dùng:", ["Tìm kiếm web", "Haiku", "Artifacts", "Chế độ tối"], 0, "Tìm kiếm web giúp tra cứu thông tin mới kèm nguồn."],
+  ],
+  b2: [
+    ["WHO xếp kháng kháng sinh là:", ["Vấn đề địa phương", "Một trong 10 mối đe dọa sức khỏe toàn cầu", "Vấn đề đã được giải quyết", "Chỉ ảnh hưởng động vật"], 1, "WHO xếp kháng thuốc vào top 10 mối đe dọa sức khỏe cộng đồng toàn cầu."],
+    ["Năm 2019, số ca tử vong trực tiếp do vi khuẩn kháng thuốc khoảng:", ["127 nghìn", "1,27 triệu", "12,7 triệu", "39 triệu"], 1, "Khoảng 1,27 triệu ca (The Lancet, 2022)."],
+    ["Kháng sinh có tác dụng với:", ["Virus cảm cúm", "Vi khuẩn", "Mọi loại bệnh", "Dị ứng"], 1, "Kháng sinh chỉ diệt vi khuẩn, không có tác dụng với virus."],
+    ["Khi thấy đỡ bệnh, người dùng kháng sinh nên:", ["Ngừng thuốc ngay", "Giảm nửa liều", "Dùng đúng liều, đúng thời gian theo chỉ định", "Đổi sang thuốc khác"], 2, "Tuân thủ đúng chỉ định của bác sĩ."],
+    ["Prompt số 3 trong bài dùng để:", ["Tạo dàn ý", "Viết tờ hướng dẫn", "Phản biện & cải thiện", "Dịch sang tiếng Anh"], 2, "AI đóng vai chuyên gia dược lâm sàng để soát lỗi."],
+    ["Quy trình ứng dụng AI trong bài có bao nhiêu bước?", ["3", "5", "7", "10"], 2, "7 bước, có vòng lặp cải tiến ở bước 4 → 6."],
+    ["Dấu hiệu nào cần đi khám ngay khi dùng kháng sinh?", ["Hơi buồn ngủ", "Sưng môi, khó thở", "Đói bụng", "Khát nước"], 1, "Sưng môi/mặt, khó thở có thể là dấu hiệu dị ứng nghiêm trọng."],
+    ["Giới hạn an toàn cần đặt trong prompt y tế:", ["Viết càng dài càng tốt", "Không chẩn đoán, không kê đơn, không nêu liều", "Dùng thuật ngữ chuyên môn", "Không cần nguồn"], 1, "Tài liệu cộng đồng không được thay thế việc thăm khám, kê đơn."],
+    ["Câu “Uống kháng sinh đến khi hết triệu chứng” bị đánh giá là:", ["Hoàn toàn đúng", "Dễ dẫn đến ngừng thuốc sớm, ưu tiên sửa cao", "Không quan trọng", "Nên giữ nguyên"], 1, "Cần sửa thành “dùng đúng liều, đúng thời gian theo chỉ định”."],
+    ["Ai chịu trách nhiệm cuối cùng về nội dung do AI tạo ra?", ["AI", "Công ty phát triển AI", "Người dùng / người viết", "Không ai cả"], 2, "Người dùng luôn chịu trách nhiệm cuối cùng."],
+  ],
+};
+
+const TF = [
+  ["Kháng sinh chữa khỏi cảm cúm do virus.", false, "Kháng sinh không có tác dụng với virus."],
+  ["Claude được phát triển bởi Anthropic.", true, "Đúng, Anthropic là công ty phát triển Claude."],
+  ["Có thể dùng lại đơn kháng sinh cũ khi bệnh tái phát.", false, "Mỗi lần bệnh cần được thăm khám và kê đơn riêng."],
+  ["Opus là mô hình mạnh nhất trong dòng Claude.", true, "Haiku nhanh, Sonnet cân bằng, Opus mạnh nhất."],
+  ["AI luôn trả lời chính xác 100%.", false, "AI vẫn có thể “ảo giác”, cần kiểm chứng."],
+  ["Kháng kháng sinh nằm trong top 10 mối đe dọa sức khỏe toàn cầu theo WHO.", true, "Đúng theo WHO."],
+  ["Nên tải hồ sơ bệnh nhân lên AI để được tư vấn nhanh.", false, "Không tải lên dữ liệu nhạy cảm của người bệnh."],
+  ["Prompt có vai trò, bối cảnh, nhiệm vụ, định dạng thường cho kết quả tốt hơn.", true, "Đây là công thức prompt 4 phần."],
+  ["Kháng sinh càng mạnh thì càng tốt cho mọi bệnh.", false, "Dùng kháng sinh không cần thiết thúc đẩy kháng thuốc."],
+  ["Rửa tay và tiêm chủng giúp giảm nhu cầu dùng kháng sinh.", true, "Phòng nhiễm khuẩn là một trong 5 nguyên tắc vàng."],
+  ["Artifacts giúp tạo flashcard, bảng, sơ đồ trong khung chat Claude.", true, "Đúng."],
+  ["Người dùng không cần chịu trách nhiệm về nội dung do AI viết.", false, "Người dùng chịu trách nhiệm cuối cùng."],
+];
+
+const TEMPLATES = {
+  "": ["", "", "", ""],
+  sum: ["Bạn là giảng viên Dược lý giàu kinh nghiệm.", "Mình là sinh viên Dược năm 2 đang ôn thi, đã đính kèm file giáo trình chương Kháng sinh β-lactam.", "Hãy tóm tắt chương này thành 5 ý chính quan trọng nhất.", "Trình bày dạng danh sách đánh số, mỗi ý không quá 2 câu."],
+  explain: ["Bạn là giảng viên Dược lý, giỏi giải thích cho người mới học.", "Mình là sinh viên năm 2, chưa nắm vững cơ chế tác dụng của thuốc.", "Hãy giải thích cơ chế tác dụng của Paracetamol từng bước, có ví dụ dễ hiểu.", "Chia thành 3 phần: cơ chế, tác dụng, lưu ý; cuối cùng tóm tắt trong 1 câu."],
+  compare: ["Bạn là dược sĩ lâm sàng.", "Mình đang ôn học phần Dược lý về thuốc giảm đau, hạ sốt.", "Hãy so sánh Ibuprofen và Paracetamol.", "Lập bảng gồm các cột: chỉ định, tác dụng phụ thường gặp, lưu ý khi dùng."],
+  quiz: ["Bạn là giảng viên ra đề thi Dược lý.", "Mình muốn tự kiểm tra kiến thức về thuốc hạ huyết áp trước kỳ thi.", "Hãy hỏi mình 10 câu trắc nghiệm, mỗi lần 1 câu, chấm điểm và giải thích sau mỗi câu trả lời.", "Mỗi câu có 4 phương án A, B, C, D."],
+  guide: ["Bạn là dược sĩ làm công tác giáo dục sức khỏe cộng đồng.", "Tài liệu dành cho người dân đến mua thuốc, không có chuyên môn y tế.", "Hãy viết tờ hướng dẫn sử dụng kháng sinh hợp lý gồm: 5 nguyên tắc vàng, sai lầm thường gặp, dấu hiệu cần đi khám.", "Tờ hướng dẫn 1 trang, ngôn ngữ dễ hiểu, có tiêu đề và gạch đầu dòng."],
+  review: ["Bạn là chuyên gia dược lâm sàng.", "Mình vừa dùng AI soạn bản hướng dẫn sử dụng kháng sinh cho cộng đồng (dán bên dưới).", "Hãy phản biện bản hướng dẫn, phát hiện thông tin sai hoặc có thể khiến người đọc tự điều trị.", "Lập bảng: nội dung được kiểm tra, vấn đề phát hiện, đề xuất chỉnh sửa, mức độ ưu tiên (cao/trung bình/thấp)."],
+};
+const SAFETY = [
+  ["nodx", "Không chẩn đoán, không kê đơn."],
+  ["nodose", "Không nêu tên thuốc cụ thể hay liều dùng."],
+  ["src", "Ghi rõ nguồn tham khảo uy tín (WHO, Bộ Y tế, Dược thư Quốc gia)."],
+  ["flag", "Đánh dấu những thông tin cần kiểm chứng."],
+  ["note", "Nhắc người đọc: tài liệu không thay thế tư vấn của nhân viên y tế."],
+];
+
+/* ======================= STATE ======================= */
+const KEY = "thanhmai-study-v1";
+const S = Object.assign({ done: {}, box: {}, best: {}, tfBest: 0, notes: "", theme: "light", lab: null, visits: 0 }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+S.visits++; save();
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const main = $("#main");
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2000); }
+const totalSecs = () => LESSONS.b1.sections.length + LESSONS.b2.sections.length;
+const doneIn = (k) => LESSONS[k].sections.filter((_, i) => S.done[`${k}-${i}`]).length;
+const pctIn = (k) => Math.round((doneIn(k) / LESSONS[k].sections.length) * 100);
+const remembered = () => FLASH.filter((_, i) => S.box[i] === 2).length;
+function overall() {
+  const a = (doneIn("b1") + doneIn("b2")) / totalSecs();
+  const b = remembered() / FLASH.length;
+  const c = ((S.best.b1 || 0) + (S.best.b2 || 0)) / 20;
+  return Math.round((a * 0.5 + b * 0.25 + c * 0.25) * 100);
+}
+function refreshSide() { const p = overall(); $("#side-bar").style.width = p + "%"; $("#side-pct").textContent = `Tiến độ tổng: ${p}%`; }
+function ring(p, color, size = 150, label = "") {
+  const r = 60, c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 150 150" width="${size}" height="${size}" role="img" aria-label="${p}%"><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p / 100)}" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset .8s"/><text x="75" y="${label ? 78 : 84}" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="30" font-weight="700" fill="currentColor">${p}%</text>${label ? `<text x="75" y="100" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">${label}</text>` : ""}</svg>`;
+}
+
+/* ======================= VIEWS ======================= */
+const V = {};
+V.home = () => {
+  const h = new Date().getHours();
+  const hi = h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối";
+  const next = ["b1", "b2"].map((k) => [k, LESSONS[k].sections.findIndex((_, i) => !S.done[`${k}-${i}`])]).find(([, i]) => i >= 0);
+  main.innerHTML = `
+  <div class="hero">
+    <div>
+      <span class="kicker">✦ Góc học tập cá nhân</span>
+      <h1>${hi}, Thanh Mai!</h1>
+      <p>Ôn lại 2 bài “Giới thiệu công cụ AI Claude” và “Ứng dụng AI xây dựng hướng dẫn sử dụng kháng sinh hợp lý” bằng bài học, flashcard, trắc nghiệm và phòng thực hành viết prompt.</p>
+      <div class="row" style="margin-top:18px">
+        ${next ? `<button class="btn light" data-go="${next[0]}" data-open="${next[1]}">▶ Học tiếp: ${LESSONS[next[0]].sections[next[1]].t}</button>` : `<button class="btn light" data-go="quiz">🏆 Đã học xong! Làm trắc nghiệm</button>`}
+        <button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.3)" data-go="flash">🃏 Ôn flashcard</button>
+      </div>
+    </div>
+    ${illo("microbes", "Minh họa vi khuẩn, virus và viên thuốc")}
+  </div>
+  <div class="grid g4 mt">
+    <div class="card stat"><div class="n" style="color:${C.teal}">${overall()}%</div><div class="l">Tiến độ tổng</div></div>
+    <div class="card stat"><div class="n" style="color:${C.clay}">${doneIn("b1") + doneIn("b2")}/${totalSecs()}</div><div class="l">Phần bài học đã xong</div></div>
+    <div class="card stat"><div class="n" style="color:${C.violet}">${remembered()}/${FLASH.length}</div><div class="l">Flashcard đã nhớ</div></div>
+    <div class="card stat"><div class="n" style="color:${C.blue}">${(S.best.b1 || 0) + (S.best.b2 || 0)}/20</div><div class="l">Điểm trắc nghiệm cao nhất</div></div>
+  </div>
+  <h2 class="mt">Bài học của bạn</h2>
+  <div class="grid g2 mt-s">
+    ${["b1", "b2"].map((k) => { const L = LESSONS[k]; return `
+    <div class="card course" data-go="${k}" role="button" tabindex="0" aria-label="Mở ${L.short}">
+      ${illo(L.img)}
+      <div>
+        <div class="tag" style="color:${L.color}">${L.short}</div>
+        <h3 style="font-family:var(--serif);font-size:20px;margin:4px 0">${L.title}</h3>
+        <div class="muted">${L.sections.length} phần · ${doneIn(k)} đã học</div>
+        <div class="progress"><i style="width:${pctIn(k)}%;background:${L.color}"></i></div>
+      </div>
+    </div>`; }).join("")}
+  </div>
+  <h2 class="mt">Luyện tập</h2>
+  <div class="grid g4 mt-s">
+    ${[["flash", "🃏", "Flashcard", `${FLASH.length} thẻ ghi nhớ`, C.violet], ["quiz", "✅", "Trắc nghiệm", "20 câu, có giải thích", C.blue], ["tf", "⚡", "Đúng hay Sai?", "Phản xạ nhanh 12 câu", C.rose], ["lab", "🧪", "Prompt Lab", "Tự viết câu lệnh chuẩn", C.green]]
+      .map(([v, i, t, d, c]) => `<div class="card course" style="grid-template-columns:48px 1fr" data-go="${v}" role="button" tabindex="0"><div style="width:48px;height:48px;border-radius:14px;background:${c};display:grid;place-items:center;font-size:22px">${i}</div><div><b>${t}</b><div class="muted">${d}</div></div></div>`).join("")}
+  </div>`;
+};
+
+function lessonView(k, openIdx) {
+  const L = LESSONS[k];
+  main.innerHTML = `
+  <div class="hero ${k === "b1" ? "b1" : ""}">
+    <div>
+      <span class="kicker">${k === "b1" ? "✦ Bài 1 · Công cụ AI trong học tập" : "💊 Bài 2 · Ứng dụng AI trong y tế dự phòng"}</span>
+      <h1>${L.title}</h1>
+      <p>${L.desc}</p>
+      <div class="row" style="margin-top:16px;color:#D3DAE6;font-size:14px"><b style="color:#fff">${doneIn(k)}/${L.sections.length}</b> phần đã học · <button class="btn light" style="padding:8px 14px" data-expand>Mở tất cả</button></div>
+    </div>
+    <div style="display:grid;place-items:center">${illo(L.img)}</div>
+  </div>
+  ${L.sections.map((s, i) => `
+    <details class="sec ${S.done[`${k}-${i}`] ? "is-done" : ""}" id="${k}-${i}" ${i === openIdx ? "open" : ""}>
+      <summary><span class="num" style="background:${s.c}">${i + 1}</span><span class="ttl"><h3 style="font-family:var(--serif);font-size:19px">${s.t}</h3><small>${s.s}</small></span><span class="done-badge">✓ Đã học</span><span class="chev">▾</span></summary>
+      <div class="body">${s.html}
+        <div class="mark"><label><input type="checkbox" data-done="${k}-${i}" ${S.done[`${k}-${i}`] ? "checked" : ""}> Đánh dấu đã học phần này</label></div>
+      </div>
+    </details>`).join("")}
+  <div class="lesson-nav">
+    ${k === "b2" ? `<button class="btn ghost" data-go="b1">← Bài 1 · Claude AI</button>` : `<span></span>`}
+    ${k === "b1" ? `<button class="btn clay" data-go="b2">Bài 2 · Kháng sinh →</button>` : `<button class="btn teal" data-go="quiz">Làm trắc nghiệm →</button>`}
+  </div>`;
+  if (openIdx >= 0) setTimeout(() => document.getElementById(`${k}-${openIdx}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+}
+V.b1 = (o) => lessonView("b1", o ?? 0);
+V.b2 = (o) => lessonView("b2", o ?? 0);
+
+/* ---------- flashcards ---------- */
+let FC = { filter: "all", order: [], pos: 0 };
+function fcBuild() {
+  FC.order = FLASH.map((_, i) => i).filter((i) => FC.filter === "all" || (FC.filter === "review" ? S.box[i] !== 2 : FLASH[i][0] === FC.filter));
+  FC.pos = 0;
+}
+V.flash = () => {
+  fcBuild();
+  main.innerHTML = `
+  <div class="row" style="justify-content:space-between">
+    <div><h1>Flashcard</h1><p class="sub">Nhấn vào thẻ (hoặc phím Space) để lật. Phím ← → để chuyển thẻ.</p></div>
+    <div class="tabs" role="group" aria-label="Lọc thẻ">
+      ${[["all", "Tất cả"], ["b1", "Bài 1"], ["b2", "Bài 2"], ["review", "Cần ôn lại"]].map(([v, t]) => `<button data-fc="${v}" aria-pressed="${FC.filter === v}">${t}</button>`).join("")}
+    </div>
+  </div>
+  <div id="fc-area"></div>`;
+  fcRender();
+};
+function fcRender() {
+  const area = $("#fc-area");
+  if (!FC.order.length) { area.innerHTML = `<div class="card result mt">${illo("bulb")}<h2 class="mt-s">Tuyệt vời!</h2><p class="sub">Không còn thẻ nào cần ôn lại trong mục này.</p></div>`; area.querySelector("img").style.maxWidth = "220px"; return; }
+  const i = FC.order[FC.pos], [k, q, a] = FLASH[i];
+  const col = k === "b1" ? C.clay : C.teal;
+  area.innerHTML = `
+  <div class="fc-wrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Lật thẻ">
+    <div class="face front"><span class="pill src" style="background:${col}">${k === "b1" ? "Bài 1 · Claude AI" : "Bài 2 · Kháng sinh"}</span><div class="q">${q}</div><div class="hint">Nhấn để xem đáp án ↻</div></div>
+    <div class="face back"><div class="a">${a}</div><div class="hint">Nhấn để lật lại</div></div>
+  </div></div>
+  <div class="fc-ctrl">
+    <button class="btn ghost" data-fcnav="-1" ${FC.pos === 0 ? "disabled" : ""}>← Trước</button>
+    <button class="btn" style="background:${C.red};color:#fff" data-fcmark="1">↺ Cần ôn lại</button>
+    <button class="btn" style="background:${C.green};color:#fff" data-fcmark="2">✓ Đã nhớ</button>
+    <button class="btn ghost" data-fcnav="1" ${FC.pos === FC.order.length - 1 ? "disabled" : ""}>Sau →</button>
+    <button class="btn ghost" data-fcshuffle>🔀 Trộn</button>
+  </div>
+  <div class="fc-count">Thẻ ${FC.pos + 1}/${FC.order.length} · Trạng thái: <b>${S.box[i] === 2 ? "✓ Đã nhớ" : S.box[i] === 1 ? "↺ Cần ôn lại" : "Chưa học"}</b> · Đã nhớ ${remembered()}/${FLASH.length}</div>`;
+}
+
+/* ---------- quiz ---------- */
+let QZ = null;
+V.quiz = () => {
+  QZ = null;
+  main.innerHTML = `
+  <h1>Trắc nghiệm</h1><p class="sub">Chọn bộ câu hỏi. Mỗi câu có giải thích ngay sau khi trả lời.</p>
+  <div class="grid g3 mt">
+    ${[["b1", "Bài 1 · Claude AI", C.clay, "laptop"], ["b2", "Bài 2 · Kháng sinh", C.teal, "pharmacy"], ["mix", "Tổng hợp 2 bài", C.blue, "review"]].map(([k, t, c, im]) => `
+    <div class="card course" style="grid-template-columns:1fr;text-align:center" data-quiz="${k}" role="button" tabindex="0">
+      <div style="max-width:200px;margin:0 auto">${illo(im)}</div>
+      <h3 style="color:${c}">${t}</h3>
+      <div class="muted">${k === "mix" ? "10 câu ngẫu nhiên từ cả 2 bài" : `10 câu · Cao nhất: ${S.best[k] || 0}/10`}</div>
+    </div>`).join("")}
+  </div>`;
+};
+function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function quizStart(k) {
+  const pool = k === "mix" ? shuffle([...QUIZ.b1, ...QUIZ.b2]).slice(0, 10) : shuffle(QUIZ[k]);
+  QZ = { k, qs: pool.map(([q, o, a, e]) => { const idx = shuffle(o.map((_, i) => i)); return { q, o: idx.map((i) => o[i]), a: idx.indexOf(a), e }; }), i: 0, score: 0, answered: false };
+  quizRender();
+}
+function quizRender() {
+  const q = QZ.qs[QZ.i];
+  main.innerHTML = `<div class="qbox card">
+    <div class="qhead"><span>${QZ.k === "b1" ? "Bài 1 · Claude AI" : QZ.k === "b2" ? "Bài 2 · Kháng sinh" : "Tổng hợp"}</span><span>Câu ${QZ.i + 1}/${QZ.qs.length} · Điểm: <b>${QZ.score}</b></span></div>
+    <div class="qprog"><i style="width:${(QZ.i / QZ.qs.length) * 100}%"></i></div>
+    <div class="qtext">${q.q}</div>
+    ${q.o.map((o, i) => `<button class="opt" data-ans="${i}"><span class="L">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}
+    <div class="explain" id="explain"></div>
+    <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn ghost" data-go="quiz">✕ Thoát</button><button class="btn teal" id="qnext" disabled>${QZ.i === QZ.qs.length - 1 ? "Xem kết quả" : "Câu tiếp →"}</button></div>
+  </div>`;
+}
+function quizAnswer(i) {
+  if (QZ.answered) return; QZ.answered = true;
+  const q = QZ.qs[QZ.i], ok = i === q.a;
+  if (ok) QZ.score++;
+  $$(".opt").forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add("ok"); else if (j === i) b.classList.add("bad"); });
+  const ex = $("#explain"); ex.innerHTML = `<b>${ok ? "✅ Chính xác!" : "❌ Chưa đúng."}</b> ${q.e}`; ex.classList.add("show");
+  $("#qnext").disabled = false; $("#qnext").focus();
+}
+function quizNext() {
+  QZ.i++; QZ.answered = false;
+  if (QZ.i < QZ.qs.length) return quizRender();
+  const p = Math.round((QZ.score / QZ.qs.length) * 100);
+  if (QZ.k !== "mix" && QZ.score > (S.best[QZ.k] || 0)) { S.best[QZ.k] = QZ.score; save(); refreshSide(); toast("🏆 Kỷ lục mới!"); }
+  const msg = p >= 90 ? "Xuất sắc! Bạn đã nắm rất chắc bài." : p >= 70 ? "Tốt lắm! Ôn thêm một chút là hoàn hảo." : p >= 50 ? "Khá ổn, hãy xem lại các phần còn sai." : "Đừng nản! Hãy đọc lại bài học rồi thử lại nhé.";
+  main.innerHTML = `<div class="qbox card result">${ring(p, p >= 70 ? C.green : p >= 50 ? C.amber : C.red, 170, `${QZ.score}/${QZ.qs.length} câu`)}<h2 class="mt-s">${msg}</h2>
+    <div class="row" style="justify-content:center;margin-top:18px"><button class="btn teal" data-quiz="${QZ.k}">↻ Làm lại</button><button class="btn ghost" data-go="quiz">Chọn bộ khác</button><button class="btn ghost" data-go="flash">Ôn flashcard</button></div></div>`;
+}
+
+/* ---------- true / false ---------- */
+let TFS = null;
+V.tf = () => {
+  TFS = { qs: shuffle(TF), i: 0, score: 0, streak: 0, best: 0, locked: false };
+  tfRender();
+};
+function tfRender() {
+  const q = TFS.qs[TFS.i];
+  main.innerHTML = `<h1>Đúng hay Sai?</h1><p class="sub">Phản xạ nhanh với 12 nhận định từ cả 2 bài. Kỷ lục: <b>${S.tfBest}/12</b></p>
+  <div class="qbox card">
+    <div class="qhead"><span>Câu ${TFS.i + 1}/${TFS.qs.length}</span><span>🔥 Chuỗi đúng: <b>${TFS.streak}</b> · Điểm: <b>${TFS.score}</b></span></div>
+    <div class="qprog"><i style="width:${(TFS.i / TFS.qs.length) * 100}%;background:${C.rose}"></i></div>
+    <div class="qtext" style="text-align:center;min-height:90px;display:grid;place-items:center">“${q[0]}”</div>
+    <div class="tf-btns"><button data-tf="1" style="background:${C.green}">✓ ĐÚNG</button><button data-tf="0" style="background:${C.red}">✕ SAI</button></div>
+    <div class="explain" id="explain"></div>
+  </div>`;
+}
+function tfAnswer(v) {
+  if (TFS.locked) return; TFS.locked = true;
+  const q = TFS.qs[TFS.i], ok = v === q[1];
+  if (ok) { TFS.score++; TFS.streak++; } else TFS.streak = 0;
+  const ex = $("#explain"); ex.innerHTML = `<b>${ok ? "✅ Chính xác!" : "❌ Chưa đúng."}</b> Đáp án: <b>${q[1] ? "ĐÚNG" : "SAI"}</b>. ${q[2]}`; ex.classList.add("show");
+  $$("[data-tf]").forEach((b) => (b.disabled = true));
+  setTimeout(() => {
+    TFS.i++; TFS.locked = false;
+    if (TFS.i < TFS.qs.length) return tfRender();
+    if (TFS.score > S.tfBest) { S.tfBest = TFS.score; save(); toast("🏆 Kỷ lục mới!"); }
+    const p = Math.round((TFS.score / TFS.qs.length) * 100);
+    main.innerHTML = `<div class="qbox card result">${ring(p, C.rose, 170, `${TFS.score}/12 câu`)}<h2 class="mt-s">${p >= 80 ? "Phản xạ tuyệt vời!" : "Thử lại để phá kỷ lục nhé!"}</h2><div class="row" style="justify-content:center;margin-top:18px"><button class="btn" style="background:${C.rose};color:#fff" data-go="tf">↻ Chơi lại</button><button class="btn ghost" data-go="home">Về trang chủ</button></div></div>`;
+  }, 1600);
+}
+
+/* ---------- prompt lab ---------- */
+V.lab = () => {
+  const L = S.lab || { tpl: "", f: ["", "", "", ""], s: {} };
+  main.innerHTML = `
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div><h1>Prompt Lab</h1><p class="sub">Luyện công thức <b>Vai trò + Bối cảnh + Nhiệm vụ + Định dạng</b> (Bài 1) và <b>giới hạn an toàn</b> cho nội dung y tế (Bài 2).</p></div>
+    <div style="min-width:260px"><label class="muted" for="tpl">Chọn mẫu có sẵn</label>
+      <select id="tpl"><option value="">— Tự viết từ đầu —</option><option value="sum">Tóm tắt chương giáo trình</option><option value="explain">Giải thích cơ chế thuốc</option><option value="compare">So sánh hai thuốc</option><option value="quiz">Tự kiểm tra trắc nghiệm</option><option value="guide">Bài 2 · Prompt 2: Tờ hướng dẫn</option><option value="review">Bài 2 · Prompt 3: Phản biện</option></select></div>
+  </div>
+  <div class="lab">
+    <div class="card">
+      ${[["Vai trò", C.clay, "Claude đóng vai ai? VD: Bạn là giảng viên Dược lý…"], ["Bối cảnh", C.violet, "Bạn là ai, đang cần gì? VD: Mình là sinh viên năm 2 đang ôn thi…"], ["Nhiệm vụ", C.blue, "Cần làm gì cụ thể? VD: Hãy giải thích cơ chế tác dụng của…"], ["Định dạng", C.green, "Kết quả trình bày ra sao? VD: Lập bảng gồm các cột…"]]
+        .map(([t, c, ph], i) => `<div class="field"><label for="f${i}"><span class="pill" style="background:${c}">${i + 1}</span>${t}</label><textarea id="f${i}" rows="2" placeholder="${ph}">${L.f[i] || ""}</textarea></div>`).join("")}
+      <div class="field"><label><span class="pill" style="background:${C.amber}">+</span>Giới hạn an toàn (nội dung y tế)</label>
+        <div class="checks">${SAFETY.map(([id, t]) => `<label><input type="checkbox" data-safe="${id}" ${L.s[id] ? "checked" : ""}> ${t}</label>`).join("")}</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3>Câu lệnh hoàn chỉnh</h3><span class="muted" id="wc"></span></div>
+        <div class="output mt-s" id="out"></div>
+        <div class="row mt-s"><button class="btn teal" id="copy-prompt">📋 Sao chép</button><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude ↗</a><button class="btn ghost" id="clear-lab">Xóa</button></div>
+      </div>
+      <div class="card mt-s">
+        <div class="row" style="justify-content:space-between"><h3>Chấm điểm câu lệnh</h3><b id="score-n"></b></div>
+        <div class="meter mt-s"><i id="meter"></i></div>
+        <ul class="tips mt-s" id="tips" style="padding-left:20px;margin-bottom:0"></ul>
+      </div>
+    </div>
+  </div>`;
+  $("#tpl").value = L.tpl || "";
+  labUpdate();
+};
+function labUpdate() {
+  const f = [0, 1, 2, 3].map((i) => $("#f" + i).value.trim());
+  const s = {}; $$("[data-safe]").forEach((c) => (s[c.dataset.safe] = c.checked));
+  S.lab = { tpl: $("#tpl").value, f, s }; save();
+  const esc = (t) => t.replace(/[&<>]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+  const safe = SAFETY.filter(([id]) => s[id]).map(([, t]) => t);
+  const parts = [["r", f[0]], ["c", f[1]], ["t", f[2]], ["f", f[3]]].filter(([, t]) => t);
+  let html = parts.map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join(" ");
+  if (safe.length) html += `\n\n<span class="s">Lưu ý: ${esc(safe.join(" "))}</span>`;
+  $("#out").innerHTML = html || `<span style="opacity:.5">Câu lệnh sẽ hiện ở đây khi bạn điền các ô bên trái…</span>`;
+  const plain = [parts.map(([, t]) => t).join(" "), safe.length ? "Lưu ý: " + safe.join(" ") : ""].filter(Boolean).join("\n\n");
+  $("#out").dataset.plain = plain;
+  const words = plain.split(/\s+/).filter(Boolean).length;
+  $("#wc").textContent = `${words} từ`;
+  let score = 0; const tips = [];
+  f.forEach((t, i) => { if (t.length >= 12) score += 18; else tips.push(`Bổ sung <b>${["Vai trò", "Bối cảnh", "Nhiệm vụ", "Định dạng"][i]}</b> cho rõ ràng hơn.`); });
+  const nSafe = safe.length; score += Math.min(nSafe, 3) * 6 + (nSafe >= 4 ? 2 : 0) + (nSafe === 5 ? 3 : 0) + (nSafe ? 2 : 0);
+  if (nSafe < 2) tips.push("Nội dung y tế nên có ít nhất 2 <b>giới hạn an toàn</b> (Bài 2).");
+  if (f[3] && !/bảng|danh sách|gạch đầu dòng|đánh số|phần|cột|câu/i.test(f[3])) tips.push("Phần Định dạng nên nêu rõ: bảng, danh sách, số ý…");
+  if (f[2] && f[2].length < 25) tips.push("Nhiệm vụ còn ngắn, hãy nêu cụ thể chủ đề, tên chương hoặc nhóm thuốc.");
+  score = Math.min(100, score);
+  if (!tips.length) tips.push("🎉 Câu lệnh rất tốt! Hãy sao chép và thử ngay trên Claude.");
+  $("#score-n").textContent = score + "/100";
+  $("#meter").style.width = score + "%";
+  $("#meter").style.background = score >= 80 ? C.green : score >= 50 ? C.amber : C.red;
+  $("#tips").innerHTML = tips.map((t) => `<li>${t}</li>`).join("");
+}
+
+/* ---------- notes ---------- */
+V.notes = () => {
+  main.innerHTML = `
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div><h1>Sổ ghi chú</h1><p class="sub">Ghi lại ý chính, câu hỏi cho thầy/cô, kết quả thử prompt… Tự động lưu trên máy này.</p></div>
+    <div class="row"><button class="btn ghost" id="note-tpl">+ Mẫu ghi chú</button><button class="btn teal" id="note-dl">⬇ Tải về (.txt)</button></div>
+  </div>
+  <div class="card mt-s"><textarea id="notes-area" placeholder="Bắt đầu ghi chú…">${S.notes.replace(/</g, "&lt;")}</textarea><div class="muted mt-s" id="note-status">Đã lưu</div></div>`;
+};
+
+/* ======================= ROUTER & EVENTS ======================= */
+function go(view, arg) {
+  if (!V[view]) view = "home";
+  if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
+  $$("#nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.view === view ? "page" : "false"));
+  V[view](arg);
+  refreshSide();
+  $("#side").classList.remove("open");
+  if (arg === undefined) { window.scrollTo({ top: 0 }); main.focus({ preventScroll: true }); }
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button,[data-go],[data-quiz],a,.fc");
+  if (!t) return;
+  if (t.matches("#nav button")) return go(t.dataset.view);
+  if (t.dataset.go) return go(t.dataset.go, t.dataset.open !== undefined ? +t.dataset.open : undefined);
+  if (t.dataset.quiz) return quizStart(t.dataset.quiz);
+  if (t.dataset.copy) { navigator.clipboard?.writeText(decodeURIComponent(t.dataset.copy)).then(() => toast("📋 Đã sao chép câu lệnh")); return; }
+  if (t.hasAttribute("data-expand")) { const all = $$(".sec"); const open = all.some((d) => !d.open); all.forEach((d) => (d.open = open)); t.textContent = open ? "Thu gọn" : "Mở tất cả"; return; }
+  if (t.dataset.fc) { FC.filter = t.dataset.fc; return V.flash(); }
+  if (t.id === "fc") return t.classList.toggle("flip");
+  if (t.dataset.fcnav) { FC.pos = Math.max(0, Math.min(FC.order.length - 1, FC.pos + +t.dataset.fcnav)); return fcRender(); }
+  if (t.dataset.fcmark) {
+    const i = FC.order[FC.pos]; S.box[i] = +t.dataset.fcmark; save(); refreshSide();
+    toast(S.box[i] === 2 ? "✓ Đã nhớ thẻ này" : "↺ Sẽ ôn lại thẻ này");
+    if (FC.filter === "review" && S.box[i] === 2) { FC.order.splice(FC.pos, 1); FC.pos = Math.min(FC.pos, FC.order.length - 1); }
+    else if (FC.pos < FC.order.length - 1) FC.pos++;
+    return fcRender();
+  }
+  if (t.hasAttribute("data-fcshuffle")) { FC.order = shuffle(FC.order); FC.pos = 0; toast("🔀 Đã trộn thẻ"); return fcRender(); }
+  if (t.dataset.ans !== undefined) return quizAnswer(+t.dataset.ans);
+  if (t.id === "qnext") return quizNext();
+  if (t.dataset.tf !== undefined) return tfAnswer(t.dataset.tf === "1");
+  if (t.id === "copy-prompt") { const p = $("#out").dataset.plain; if (!p) return toast("Hãy điền câu lệnh trước"); navigator.clipboard?.writeText(p).then(() => toast("📋 Đã sao chép, dán vào Claude nhé!")); return; }
+  if (t.id === "clear-lab") { S.lab = null; save(); return V.lab(); }
+  if (t.id === "note-dl") { const b = new Blob([S.notes], { type: "text/plain;charset=utf-8" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "ghi-chu-thanh-mai.txt"; a.click(); URL.revokeObjectURL(a.href); return; }
+  if (t.id === "note-tpl") { const ta = $("#notes-area"); ta.value += `${ta.value ? "\n\n" : ""}📅 ${new Date().toLocaleDateString("vi-VN")}\n• Ý chính hôm nay:\n• Điều chưa hiểu:\n• Prompt đã thử & kết quả:\n• Câu hỏi cho thầy/cô:\n`; ta.dispatchEvent(new Event("input")); ta.focus(); return; }
+  if (t.id === "menu-btn") return $("#side").classList.toggle("open");
+  if (t.id === "theme-btn") { S.theme = S.theme === "dark" ? "light" : "dark"; save(); applyTheme(); return; }
+  if (t.id === "reset-btn") { if (confirm("Xóa toàn bộ tiến độ học, điểm và ghi chú trên máy này?")) { localStorage.removeItem(KEY); location.reload(); } return; }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.dataset.done) {
+    S.done[t.dataset.done] = t.checked; save(); refreshSide();
+    const d = t.closest(".sec"); d.classList.toggle("is-done", t.checked);
+    if (t.checked) {
+      const [k, i] = t.dataset.done.split("-"); toast(`✓ Hoàn thành phần ${+i + 1}`);
+      if (doneIn(k) === LESSONS[k].sections.length) toast(`🎉 Bạn đã học xong ${LESSONS[k].short}!`);
+      const nx = document.getElementById(`${k}-${+i + 1}`);
+      if (nx) { d.open = false; nx.open = true; setTimeout(() => nx.scrollIntoView({ behavior: "smooth", block: "start" }), 120); }
+    }
+  }
+  if (t.id === "tpl") { const v = TEMPLATES[t.value]; [0, 1, 2, 3].forEach((i) => ($("#f" + i).value = v[i])); if (t.value === "guide" || t.value === "review") $$("[data-safe]").forEach((c) => (c.checked = true)); labUpdate(); }
+  if (t.dataset.safe) labUpdate();
+});
+document.addEventListener("input", (e) => {
+  if (/^f\d$/.test(e.target.id)) labUpdate();
+  if (e.target.id === "notes-area") { S.notes = e.target.value; save(); $("#note-status").textContent = "Đã lưu lúc " + new Date().toLocaleTimeString("vi-VN"); }
+});
+document.addEventListener("keydown", (e) => {
+  const fc = $("#fc");
+  if (fc && !/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName)) {
+    if (e.key === " ") { e.preventDefault(); fc.classList.toggle("flip"); }
+    if (e.key === "ArrowRight") $('[data-fcnav="1"]')?.click();
+    if (e.key === "ArrowLeft") $('[data-fcnav="-1"]')?.click();
+  }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".course[role=button]")) { e.preventDefault(); e.target.click(); }
+});
+function applyTheme() { document.documentElement.dataset.theme = S.theme; $("#theme-btn").textContent = S.theme === "dark" ? "☀️ Giao diện sáng" : "🌙 Giao diện tối"; }
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+applyTheme();
+go(location.hash.slice(1) || "home");
+</script>
+</body>
+</html>
