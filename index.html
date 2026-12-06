@@ -500,6 +500,29 @@ const LESSONS = {
             .map(([t, p]) => `<div><span class="pill" style="background:${C.green};margin-bottom:8px">${t}</span>${promptBox(p)}</div>`).join("")}
         </div>
         ${callout("⚠️", "<b>Lưu ý:</b> Claude là công cụ hỗ trợ học tập, không thay thế dược sĩ, bác sĩ hay chuyên gia y tế.", "var(--amber-t)")}` },
+      { t: "So sánh Claude và ChatGPT", s: "Tổng quan, điểm mạnh – điểm yếu, chọn công cụ phù hợp", c: "#0E7490", html: `
+        <div style="overflow-x:auto"><table class="t">
+          <tr><th style="background:#0E7490">Tiêu chí</th><th style="background:${C.clay}">Claude</th><th style="background:#10A37F">ChatGPT</th></tr>
+          ${[["Nhà phát triển", "Anthropic (Mỹ, thành lập 2021)", "OpenAI (Mỹ, thành lập 2015)"], ["Ra mắt công chúng", "3/2023", "11/2022"], ["Dòng mô hình", "Haiku · Sonnet · Opus", "Dòng GPT (nhiều phiên bản)"], ["Đọc tài liệu", "PDF, hình ảnh; rất mạnh với tài liệu dài", "PDF, hình ảnh, bảng tính"], ["Không gian học tập", "Projects", "Projects, GPTs tùy chỉnh"], ["Nội dung tương tác", "Artifacts", "Canvas"], ["Tạo hình ảnh", "Không (chỉ đọc, phân tích ảnh)", "Có – tạo và chỉnh sửa ảnh"], ["Trò chuyện giọng nói", "Có, trên ứng dụng", "Có, giọng nói nâng cao"], ["Tìm kiếm web", "Có, kèm nguồn", "Có, kèm nguồn"]]
+            .map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join("")}
+        </table></div>
+        <p class="muted mt-s"><i>Thông tin tổng hợp đến năm 2026; tính năng và gói dịch vụ có thể thay đổi theo thời gian.</i></p>
+        <h3 class="mt">Điểm mạnh và điểm yếu</h3>
+        <div class="grid g2 mt-s">
+          <div class="tile" style="background:var(--clay-t)"><b style="color:${C.clay};font-family:var(--serif);font-size:20px">Claude <span class="muted" style="font-family:var(--sans);font-size:13px">· Anthropic</span></b>
+            ${ck(["<b>Văn phong tự nhiên, mạch lạc</b> – diễn đạt tiếng Việt trôi chảy", "<b>Đọc tài liệu dài rất tốt</b> – tóm tắt, đối chiếu cả giáo trình dày", "<b>Lập luận thận trọng</b> – thường nói rõ khi không chắc chắn", "<b>Artifacts trực quan</b> – tạo bảng, sơ đồ, trang tương tác"], C.green)}
+            ${ck(["Không tạo được hình ảnh", "Gói miễn phí giới hạn lượt khá chặt", "Ít tiện ích mở rộng hơn"], C.red, "✕")}</div>
+          <div class="tile" style="background:var(--green-t)"><b style="color:#10A37F;font-family:var(--serif);font-size:20px">ChatGPT <span class="muted" style="font-family:var(--sans);font-size:13px">· OpenAI</span></b>
+            ${ck(["<b>Hệ sinh thái lớn</b> – nhiều người dùng, nhiều tài liệu hướng dẫn", "<b>Tạo và chỉnh sửa hình ảnh</b> – poster, minh họa, infographic", "<b>Giọng nói nâng cao</b> – hội thoại tự nhiên theo thời gian thực", "<b>GPTs tùy chỉnh, bộ nhớ</b> – ghi nhớ sở thích, tạo trợ lý riêng"], C.green)}
+            ${ck(["Đôi khi dài dòng hoặc “chiều” người hỏi", "Trích dẫn nguồn đôi lúc chưa chính xác", "Tính năng mạnh nhất cần gói trả phí"], C.red, "✕")}</div>
+        </div>
+        ${callout("⚖️", "<b>Điểm chung:</b> cả hai đều có thể trả lời sai và có mốc kiến thức – luôn kiểm chứng với nguồn chính thống.", "var(--blue-t)")}
+        <h3 class="mt">Chọn công cụ nào cho việc gì?</h3>
+        <div class="grid g3 mt-s">
+          ${[["📖", "Đọc & tóm tắt giáo trình dài", "Tải cả chương lên, hỏi đáp theo nội dung", "Claude", C.clay], ["✍️", "Viết, chỉnh sửa báo cáo, tiểu luận", "Lập dàn ý, sửa diễn đạt, góp ý bố cục", "Claude", C.clay], ["📊", "Lập bảng so sánh thuốc", "Bảng, sơ đồ, flashcard bằng Artifacts", "Claude", C.clay], ["🖼️", "Tạo hình minh họa, poster", "Infographic, hình ảnh cho bài thuyết trình", "ChatGPT", "#10A37F"], ["🎙️", "Luyện nói, hỏi đáp bằng giọng", "Ôn bài khi di chuyển, luyện thuyết trình", "ChatGPT", "#10A37F"], ["🌐", "Tra cứu thông tin mới", "Bật tìm kiếm web, mở nguồn để kiểm tra", "Cả hai", "#0E7490"]]
+            .map(([i, t, d, w, c]) => `<div class="tile"><div class="row" style="justify-content:space-between"><span style="font-size:24px">${i}</span><span class="pill" style="background:${c}">${w}</span></div><b class="mt-s">${t}</b><div class="muted">${d}</div></div>`).join("")}
+        </div>
+        ${callout("💡", "<b>Mẹo:</b> hỏi cùng một câu ở cả hai công cụ rồi đối chiếu – nếu câu trả lời khác nhau, kiểm tra lại giáo trình hoặc Dược thư Quốc gia.", "var(--amber-t)")}` },
       { t: "Đánh giá & sử dụng có trách nhiệm", s: "Ưu điểm, hạn chế, nên và không nên", c: C.rose, html: `
         <div class="grid g2">
           <div class="tile" style="background:var(--green-t)"><b style="color:${C.green}">ƯU ĐIỂM</b>${ck(["Giải thích mạch lạc, tiếng Việt tự nhiên", "Đọc được tài liệu dài: PDF, hình ảnh, bảng biểu", "Đa năng: viết, phân tích, lập bảng, tạo flashcard", "Chú trọng an toàn và trung thực"], C.green)}</div>
@@ -598,6 +621,11 @@ const FLASH = [
   ["b1", "“Ảo giác” của AI là gì?", "Khi AI trả lời sai nhưng nghe rất thuyết phục, vì vậy luôn cần kiểm chứng."],
   ["b1", "Kể 2 điều KHÔNG nên làm khi dùng Claude", "Chép nguyên văn để nộp bài; tải lên thông tin bệnh nhân, dữ liệu nhạy cảm."],
   ["b1", "Nguồn nên dùng để đối chiếu thông tin thuốc?", "Giáo trình, Dược thư Quốc gia Việt Nam."],
+  ["b1", "ChatGPT do công ty nào phát triển, ra mắt khi nào?", "OpenAI, ra mắt công chúng tháng 11/2022."],
+  ["b1", "Tính năng tương đương Artifacts của Claude bên ChatGPT là gì?", "Canvas."],
+  ["b1", "Claude hay ChatGPT tạo được hình ảnh?", "ChatGPT tạo và chỉnh sửa được ảnh; Claude chỉ đọc, phân tích ảnh."],
+  ["b1", "Thế mạnh nổi bật của Claude so với ChatGPT?", "Văn phong tự nhiên, đọc tài liệu dài rất tốt, lập luận thận trọng."],
+  ["b1", "Mẹo dùng kết hợp Claude và ChatGPT?", "Hỏi cùng một câu ở cả hai, đối chiếu; khác nhau thì kiểm tra giáo trình, Dược thư."],
   ["b2", "Kháng sinh có tác dụng với tác nhân nào?", "Vi khuẩn. Kháng sinh không có tác dụng với virus."],
   ["b2", "Số ca tử vong trực tiếp do vi khuẩn kháng thuốc năm 2019?", "Khoảng 1,27 triệu ca (The Lancet, 2022)."],
   ["b2", "Dự báo tử vong do kháng thuốc 2025–2050?", "Khoảng 39 triệu ca (The Lancet, 2024)."],
@@ -624,6 +652,10 @@ const QUIZ = {
     ["Việc nào KHÔNG nên làm khi dùng Claude?", ["Hỏi lại để hiểu rõ hơn", "Đối chiếu với Dược thư", "Tải lên thông tin bệnh nhân", "Yêu cầu trình bày dạng bảng"], 2, "Không tải lên thông tin bệnh nhân hoặc dữ liệu nhạy cảm."],
     ["Câu trả lời của Claude chưa đúng ý, bạn nên:", ["Bỏ cuộc", "Phản hồi để Claude điều chỉnh", "Chép nguyên văn", "Hỏi lại y hệt câu cũ"], 1, "Phản hồi như “ngắn gọn hơn”, “cho ví dụ” để Claude điều chỉnh."],
     ["Để cập nhật thông tin mới nhất, nên dùng:", ["Tìm kiếm web", "Haiku", "Artifacts", "Chế độ tối"], 0, "Tìm kiếm web giúp tra cứu thông tin mới kèm nguồn."],
+    ["ChatGPT do công ty nào phát triển?", ["Anthropic", "OpenAI", "Google", "Meta"], 1, "ChatGPT do OpenAI phát triển, ra mắt tháng 11/2022."],
+    ["Muốn tạo poster, hình minh họa cho bài thuyết trình, nên dùng:", ["Claude", "ChatGPT", "Cả hai đều không làm được", "Claude Haiku"], 1, "ChatGPT tạo và chỉnh sửa được hình ảnh; Claude chỉ đọc, phân tích ảnh."],
+    ["Tính năng tương đương Artifacts của Claude trên ChatGPT là:", ["Canvas", "Projects", "Memory", "Sora"], 0, "Canvas của ChatGPT và Artifacts của Claude đều tạo nội dung tương tác cạnh khung chat."],
+    ["Điểm chung của Claude và ChatGPT là:", ["Luôn trả lời đúng", "Đều có thể sai, cần kiểm chứng", "Không cần internet", "Thay thế được dược sĩ"], 1, "Cả hai đều có thể “ảo giác” và có mốc kiến thức."],
   ],
   b2: [
     ["WHO xếp kháng kháng sinh là:", ["Vấn đề địa phương", "Một trong 10 mối đe dọa sức khỏe toàn cầu", "Vấn đề đã được giải quyết", "Chỉ ảnh hưởng động vật"], 1, "WHO xếp kháng thuốc vào top 10 mối đe dọa sức khỏe cộng đồng toàn cầu."],
@@ -652,6 +684,8 @@ const TF = [
   ["Rửa tay và tiêm chủng giúp giảm nhu cầu dùng kháng sinh.", true, "Phòng nhiễm khuẩn là một trong 5 nguyên tắc vàng."],
   ["Artifacts giúp tạo flashcard, bảng, sơ đồ trong khung chat Claude.", true, "Đúng."],
   ["Người dùng không cần chịu trách nhiệm về nội dung do AI viết.", false, "Người dùng chịu trách nhiệm cuối cùng."],
+  ["Claude có thể tạo hình ảnh minh họa như ChatGPT.", false, "Claude chỉ đọc, phân tích ảnh; ChatGPT mới tạo được ảnh."],
+  ["ChatGPT ra mắt công chúng trước Claude.", true, "ChatGPT ra mắt 11/2022, Claude ra mắt 3/2023."],
 ];
 
 const TEMPLATES = {
@@ -736,7 +770,7 @@ V.home = () => {
   </div>
   <h2 class="mt">Luyện tập</h2>
   <div class="grid g4 mt-s">
-    ${[["flash", "🃏", "Flashcard", `${FLASH.length} thẻ ghi nhớ`, C.violet], ["quiz", "✅", "Trắc nghiệm", "20 câu, có giải thích", C.blue], ["tf", "⚡", "Đúng hay Sai?", "Phản xạ nhanh 12 câu", C.rose], ["lab", "🧪", "Prompt Lab", "Tự viết câu lệnh chuẩn", C.green]]
+    ${[["flash", "🃏", "Flashcard", `${FLASH.length} thẻ ghi nhớ`, C.violet], ["quiz", "✅", "Trắc nghiệm", `${QUIZ.b1.length + QUIZ.b2.length} câu, có giải thích`, C.blue], ["tf", "⚡", "Đúng hay Sai?", `Phản xạ nhanh ${TF.length} câu`, C.rose], ["lab", "🧪", "Prompt Lab", "Tự viết câu lệnh chuẩn", C.green]]
       .map(([v, i, t, d, c]) => `<div class="card course" style="grid-template-columns:48px 1fr" data-go="${v}" role="button" tabindex="0"><div style="width:48px;height:48px;border-radius:14px;background:${c};display:grid;place-items:center;font-size:22px">${i}</div><div><b>${t}</b><div class="muted">${d}</div></div></div>`).join("")}
   </div>`;
 };
@@ -818,13 +852,13 @@ V.quiz = () => {
     <div class="card course" style="grid-template-columns:1fr;text-align:center" data-quiz="${k}" role="button" tabindex="0">
       <div style="max-width:200px;margin:0 auto">${illo(im)}</div>
       <h3 style="color:${c}">${t}</h3>
-      <div class="muted">${k === "mix" ? "10 câu ngẫu nhiên từ cả 2 bài" : `10 câu · Cao nhất: ${S.best[k] || 0}/10`}</div>
+      <div class="muted">${k === "mix" ? "10 câu ngẫu nhiên từ cả 2 bài" : `10 câu ngẫu nhiên / ${QUIZ[k].length} câu · Cao nhất: ${S.best[k] || 0}/10`}</div>
     </div>`).join("")}
   </div>`;
 };
 function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function quizStart(k) {
-  const pool = k === "mix" ? shuffle([...QUIZ.b1, ...QUIZ.b2]).slice(0, 10) : shuffle(QUIZ[k]);
+  const pool = k === "mix" ? shuffle([...QUIZ.b1, ...QUIZ.b2]).slice(0, 10) : shuffle(QUIZ[k]).slice(0, 10);
   QZ = { k, qs: pool.map(([q, o, a, e]) => { const idx = shuffle(o.map((_, i) => i)); return { q, o: idx.map((i) => o[i]), a: idx.indexOf(a), e }; }), i: 0, score: 0, answered: false };
   quizRender();
 }
@@ -865,7 +899,7 @@ V.tf = () => {
 };
 function tfRender() {
   const q = TFS.qs[TFS.i];
-  main.innerHTML = `<h1>Đúng hay Sai?</h1><p class="sub">Phản xạ nhanh với 12 nhận định từ cả 2 bài. Kỷ lục: <b>${S.tfBest}/12</b></p>
+  main.innerHTML = `<h1>Đúng hay Sai?</h1><p class="sub">Phản xạ nhanh với ${TF.length} nhận định từ cả 2 bài. Kỷ lục: <b>${S.tfBest}/${TF.length}</b></p>
   <div class="qbox card">
     <div class="qhead"><span>Câu ${TFS.i + 1}/${TFS.qs.length}</span><span>🔥 Chuỗi đúng: <b>${TFS.streak}</b> · Điểm: <b>${TFS.score}</b></span></div>
     <div class="qprog"><i style="width:${(TFS.i / TFS.qs.length) * 100}%;background:${C.rose}"></i></div>
@@ -885,7 +919,7 @@ function tfAnswer(v) {
     if (TFS.i < TFS.qs.length) return tfRender();
     if (TFS.score > S.tfBest) { S.tfBest = TFS.score; save(); toast("🏆 Kỷ lục mới!"); }
     const p = Math.round((TFS.score / TFS.qs.length) * 100);
-    main.innerHTML = `<div class="qbox card result">${ring(p, C.rose, 170, `${TFS.score}/12 câu`)}<h2 class="mt-s">${p >= 80 ? "Phản xạ tuyệt vời!" : "Thử lại để phá kỷ lục nhé!"}</h2><div class="row" style="justify-content:center;margin-top:18px"><button class="btn" style="background:${C.rose};color:#fff" data-go="tf">↻ Chơi lại</button><button class="btn ghost" data-go="home">Về trang chủ</button></div></div>`;
+    main.innerHTML = `<div class="qbox card result">${ring(p, C.rose, 170, `${TFS.score}/${TF.length} câu`)}<h2 class="mt-s">${p >= 80 ? "Phản xạ tuyệt vời!" : "Thử lại để phá kỷ lục nhé!"}</h2><div class="row" style="justify-content:center;margin-top:18px"><button class="btn" style="background:${C.rose};color:#fff" data-go="tf">↻ Chơi lại</button><button class="btn ghost" data-go="home">Về trang chủ</button></div></div>`;
   }, 1600);
 }
 
