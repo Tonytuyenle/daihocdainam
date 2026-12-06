@@ -110,6 +110,7 @@ h3{font-size:18px;font-family:var(--sans);font-weight:700}
 .list li{display:flex;gap:10px;padding:7px 0;align-items:flex-start}
 .list li .d{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
 .quote{font-family:var(--serif);font-style:italic;font-size:17px;background:var(--navy);color:#E2E8F0;border-radius:14px;padding:18px 20px;position:relative}
+.quote:has(.copy){padding-top:44px}
 .quote .copy{position:absolute;top:10px;right:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#E2E8F0;border-radius:8px;padding:4px 10px;font-size:12px;font-family:var(--sans);font-style:normal}
 .quote .copy:hover{background:rgba(255,255,255,.1)}
 .steps{display:grid;gap:10px;counter-reset:s}
@@ -587,6 +588,28 @@ const LESSONS = {
           <div class="tile"><span class="pill" style="background:#64748B">Trước</span><p class="mt-s"><i>“Viết hướng dẫn dùng kháng sinh.”</i></p>${ck(["Nội dung chung chung", "Có câu dễ gây tự điều trị", "Không ghi nguồn", "Thiếu cảnh báo an toàn"], C.red, "✕")}</div>
           <div class="tile" style="background:var(--green-t)"><span class="pill" style="background:${C.green}">Sau</span><p class="mt-s"><i>Có vai trò, đối tượng, giới hạn an toàn, yêu cầu nguồn và bước phản biện</i></p>${ck(["Rõ ràng, hướng dẫn cụ thể", "Cảnh báo an toàn nổi bật", "Ghi rõ nguồn WHO, Bộ Y tế", "Đánh dấu thông tin cần kiểm chứng"], C.green)}</div>
         </div>` },
+      { t: "Ví dụ cụ thể: tư vấn, rà soát, kiểm chứng", s: "3 ví dụ chi tiết, có nguồn đối chiếu", c: C.green, html: `
+        <h3>Ví dụ 1 – Tình huống tại nhà thuốc</h3>
+        <div class="grid g2 mt-s">
+          <div class="quote" style="font-size:16px;align-self:start"><span class="pill" style="background:${C.green};font-style:normal;margin-bottom:10px">Tình huống</span><br>Chị H. đưa con trai 5 tuổi đến nhà thuốc. Bé sổ mũi, ho, sốt nhẹ ngày thứ 2, vẫn chơi và ăn uống được. Chị muốn mua kháng sinh “cho nhanh khỏi” nhưng không có đơn của bác sĩ.</div>
+          <div>${li(["<b>Nhận định:</b> sổ mũi, ho, sốt nhẹ thường gặp ở cảm lạnh do virus – kháng sinh không có tác dụng với virus.", "<b>Giải thích:</b> kháng sinh dùng không cần thiết vẫn có thể gây tác dụng phụ (tiêu chảy, dị ứng) và làm tăng nguy cơ kháng thuốc.", "<b>Tuân thủ quy định:</b> kháng sinh là thuốc kê đơn – chỉ bán khi có đơn của bác sĩ.", "<b>Hướng dẫn chăm sóc:</b> cho bé nghỉ ngơi, uống đủ nước, tiếp tục ăn uống; dùng thuốc hạ sốt theo hướng dẫn của dược sĩ."], C.green)}</div>
+        </div>
+        ${callout("🚨", "<b>Đưa trẻ đi khám ngay nếu có dấu hiệu nguy hiểm:</b> không uống hoặc bú được · nôn tất cả mọi thứ · co giật · li bì, khó đánh thức · thở nhanh, khó thở, rút lõm lồng ngực · sốt kéo dài hoặc nặng hơn.<br><span class='muted'><i>Nguồn: CDC – Be Antibiotics Aware; WHO – Xử trí lồng ghép bệnh trẻ em (IMCI).</i></span>", "var(--rose-t)")}
+        <h3 class="mt">Ví dụ 2 – Từ prompt đến bản đã kiểm chứng</h3>
+        ${promptBox("Bạn là dược sĩ tư vấn tại nhà thuốc. Một phụ huynh muốn mua kháng sinh cho con 5 tuổi bị sổ mũi, ho, sốt nhẹ ngày thứ 2. Hãy viết lời tư vấn ngắn gọn, dễ hiểu: vì sao chưa cần kháng sinh, cách chăm sóc tại nhà, dấu hiệu cần đưa trẻ đi khám. Không chẩn đoán thay bác sĩ.")}
+        <div class="mt-s" style="overflow-x:auto"><table class="t">
+          <tr><th style="background:${C.green}">Câu trong bản nháp của AI</th><th style="background:${C.green}">Vấn đề phát hiện</th><th style="background:${C.green}">Sửa thành</th></tr>
+          ${[["“Bé chắc chắn bị cảm lạnh do virus.”", "Khẳng định như chẩn đoán – vượt quá vai trò tư vấn", "“Các triệu chứng này thường gặp ở cảm lạnh do virus.”"], ["“Cho bé uống paracetamol 10–15 mg/kg, cách 4–6 giờ.”", "Liều đúng theo Dược thư, nhưng tài liệu cộng đồng không nêu liều", "“Dùng thuốc hạ sốt theo hướng dẫn của dược sĩ, bác sĩ.”"], ["“Sau 3 ngày không đỡ thì có thể dùng kháng sinh.”", "Dễ dẫn đến tự ý dùng kháng sinh", "“Nếu không đỡ hoặc nặng hơn, hãy đưa bé đi khám để bác sĩ quyết định.”"]]
+            .map(([a, b, c]) => `<tr><td style="color:${C.red}"><i>${a}</i></td><td>${b}</td><td style="color:${C.green}"><b>${c}</b></td></tr>`).join("")}
+        </table></div>
+        <p class="muted mt-s"><i>Ví dụ minh họa quy trình rà soát; bản nháp thực tế của AI có thể khác ở mỗi lần hỏi.</i></p>
+        <h3 class="mt">Ví dụ 3 – Kiểm chứng số liệu AI đưa ra</h3>
+        <div class="mt-s" style="overflow-x:auto"><table class="t">
+          <tr><th style="background:${C.green}">Thông tin AI đưa ra</th><th style="background:${C.green}">Nguồn đối chiếu</th><th style="background:${C.green}">Kết luận</th></tr>
+          ${[["“Kháng thuốc gây 10 triệu ca tử vong mỗi năm.”", "Review on AMR (O’Neill, 2014): đây là con số dự báo cho năm 2050", "Sai ngữ cảnh", C.amber], ["“Năm 2019, vi khuẩn kháng thuốc trực tiếp gây 1,27 triệu ca tử vong.”", "The Lancet, 2022", "Đúng", C.green], ["“6 vi khuẩn hàng đầu: <i>E. coli, S. aureus, K. pneumoniae, S. pneumoniae, A. baumannii, P. aeruginosa</i>.”", "The Lancet, 2022 – 6 tác nhân này gây khoảng 929.000 ca tử vong trực tiếp", "Đúng", C.green], ["“Năm 2050 dự báo 1,91 triệu ca tử vong trực tiếp mỗi năm.”", "The Lancet, 2024 (GBD 2021)", "Đúng", C.green], ["“Kháng sinh giúp khỏi cúm nhanh hơn.”", "CDC – Be Antibiotics Aware: cúm do virus", "Sai", C.red], ["“Tuần lễ nhận thức về kháng thuốc thế giới: 18–24/11 hằng năm.”", "WHO – World AMR Awareness Week", "Đúng", C.green]]
+            .map(([a, b, v, c]) => `<tr><td><i>${a}</i></td><td class="muted">${b}</td><td style="color:${c};font-weight:700;white-space:nowrap">${v}</td></tr>`).join("")}
+        </table></div>
+        ${callout("📌", "<b>Quy tắc:</b> không tìm được nguồn gốc của con số → không đưa vào tài liệu, hoặc hỏi lại AI kèm yêu cầu dẫn nguồn.", "var(--green-t)")}` },
       { t: "Đánh giá & kinh nghiệm viết prompt", s: "Ưu điểm, hạn chế, 7 bài học", c: C.amber, html: `
         <div class="grid g2">
           <div class="tile" style="background:var(--green-t)"><b style="color:${C.green}">ƯU ĐIỂM</b>${ck(["Tiết kiệm thời gian soạn thảo", "Dễ hiểu với người không chuyên", "Hệ thống hóa nội dung rõ ràng", "Dễ chuyển thành tờ rơi, infographic"], C.green)}</div>
@@ -638,6 +661,10 @@ const FLASH = [
   ["b2", "4 tiêu chí chất lượng của tài liệu?", "Chính xác · Dễ hiểu · An toàn · Có nguồn."],
   ["b2", "Dấu hiệu cần đi khám ngay khi dùng kháng sinh?", "Nổi mẩn, ngứa, sưng môi/mặt; khó thở; tiêu chảy nhiều; triệu chứng không đỡ hoặc nặng hơn."],
   ["b2", "Ai chịu trách nhiệm cuối cùng về nội dung do AI tạo?", "Người dùng / người viết tài liệu."],
+  ["b2", "Con số “10 triệu ca tử vong mỗi năm do kháng thuốc” đúng hay sai?", "Sai ngữ cảnh: đó là dự báo cho năm 2050 (O’Neill, 2014). Năm 2019 là 1,27 triệu ca trực tiếp."],
+  ["b2", "6 vi khuẩn kháng thuốc gây tử vong hàng đầu (Lancet 2022)?", "E. coli, S. aureus, K. pneumoniae, S. pneumoniae, A. baumannii, P. aeruginosa."],
+  ["b2", "Dấu hiệu nguy hiểm cần đưa trẻ đi khám ngay (WHO – IMCI)?", "Không uống/bú được · nôn tất cả mọi thứ · co giật · li bì, khó đánh thức · thở nhanh, rút lõm lồng ngực."],
+  ["b2", "Tuần lễ nhận thức về kháng thuốc thế giới diễn ra khi nào?", "18–24/11 hằng năm (WHO)."],
 ];
 
 const QUIZ = {
@@ -668,6 +695,10 @@ const QUIZ = {
     ["Giới hạn an toàn cần đặt trong prompt y tế:", ["Viết càng dài càng tốt", "Không chẩn đoán, không kê đơn, không nêu liều", "Dùng thuật ngữ chuyên môn", "Không cần nguồn"], 1, "Tài liệu cộng đồng không được thay thế việc thăm khám, kê đơn."],
     ["Câu “Uống kháng sinh đến khi hết triệu chứng” bị đánh giá là:", ["Hoàn toàn đúng", "Dễ dẫn đến ngừng thuốc sớm, ưu tiên sửa cao", "Không quan trọng", "Nên giữ nguyên"], 1, "Cần sửa thành “dùng đúng liều, đúng thời gian theo chỉ định”."],
     ["Ai chịu trách nhiệm cuối cùng về nội dung do AI tạo ra?", ["AI", "Công ty phát triển AI", "Người dùng / người viết", "Không ai cả"], 2, "Người dùng luôn chịu trách nhiệm cuối cùng."],
+    ["AI viết “Kháng thuốc gây 10 triệu ca tử vong mỗi năm”. Nhận định đúng là:", ["Hoàn toàn đúng", "Sai ngữ cảnh – đó là dự báo cho năm 2050", "Số thực tế còn cao hơn", "Đây là số liệu năm 2019"], 1, "Con số 10 triệu là dự báo cho năm 2050 (O’Neill, 2014); năm 2019 là 1,27 triệu ca trực tiếp (Lancet 2022)."],
+    ["Phụ huynh muốn mua kháng sinh không đơn cho con bị sổ mũi, ho, sốt nhẹ. Dược sĩ nên:", ["Bán kháng sinh liều thấp", "Giải thích, không bán, hướng dẫn chăm sóc và dấu hiệu cần đi khám", "Bán thuốc kháng sinh mạnh cho nhanh khỏi", "Khuyên dùng lại đơn cũ"], 1, "Kháng sinh là thuốc kê đơn; triệu chứng này thường do virus."],
+    ["Trong tài liệu cho cộng đồng, câu “paracetamol 10–15 mg/kg, cách 4–6 giờ” nên:", ["Giữ nguyên vì liều đúng", "Sửa thành “dùng thuốc hạ sốt theo hướng dẫn của dược sĩ, bác sĩ”", "Tăng liều cho nhanh hạ sốt", "Xóa toàn bộ phần chăm sóc"], 1, "Liều đúng theo Dược thư, nhưng tài liệu cộng đồng không nêu liều để tránh tự điều trị."],
+    ["Dấu hiệu nào KHÔNG thuộc nhóm dấu hiệu nguy hiểm (WHO – IMCI)?", ["Co giật", "Không uống hoặc bú được", "Sổ mũi trong", "Li bì, khó đánh thức"], 2, "Sổ mũi trong là triệu chứng thường gặp của cảm lạnh."],
   ],
 };
 
@@ -684,6 +715,8 @@ const TF = [
   ["Rửa tay và tiêm chủng giúp giảm nhu cầu dùng kháng sinh.", true, "Phòng nhiễm khuẩn là một trong 5 nguyên tắc vàng."],
   ["Artifacts giúp tạo flashcard, bảng, sơ đồ trong khung chat Claude.", true, "Đúng."],
   ["Người dùng không cần chịu trách nhiệm về nội dung do AI viết.", false, "Người dùng chịu trách nhiệm cuối cùng."],
+  ["E. coli và S. aureus nằm trong 6 vi khuẩn kháng thuốc gây tử vong hàng đầu (Lancet 2022).", true, "6 tác nhân: E. coli, S. aureus, K. pneumoniae, S. pneumoniae, A. baumannii, P. aeruginosa."],
+  ["Con số 10 triệu ca tử vong mỗi năm do kháng thuốc là số liệu thực tế năm 2019.", false, "Đó là dự báo cho năm 2050; năm 2019 là 1,27 triệu ca trực tiếp."],
   ["Claude có thể tạo hình ảnh minh họa như ChatGPT.", false, "Claude chỉ đọc, phân tích ảnh; ChatGPT mới tạo được ảnh."],
   ["ChatGPT ra mắt công chúng trước Claude.", true, "ChatGPT ra mắt 11/2022, Claude ra mắt 3/2023."],
 ];
